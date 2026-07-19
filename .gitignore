@@ -1,0 +1,27 @@
+# Scratch packaging output (regenerable via web/scripts/deploy.sh or a manual zip)
+/deploy/
+
+# Node / Next.js
+web/node_modules/
+web/.next/
+web/src/generated/
+
+# Env files and local database
+web/.env
+web/.env.local
+web/.env.production.local
+web/*.db
+web/*.db-journal
+
+# Admin-uploaded images — real uploads live only on the server's disk
+web/public/uploads/*
+!web/public/uploads/.gitkeep
+
+# Logs
+web/dev-server.log
+web/dev-server-err.log
+web/npm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db

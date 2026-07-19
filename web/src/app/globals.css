@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+:root {
+  /* Brand — Trackdown runs a fixed dark, purple/black identity site-wide */
+  --td-black: #08050f;
+  --td-black-raised: #120b22;
+  --td-black-card: #170f2b;
+  --td-line: #2a1f45;
+  --td-line-soft: #1d1533;
+
+  --td-purple: #8b3ffb;
+  --td-purple-strong: #a970ff;
+  --td-purple-deep: #3b1075;
+  --td-purple-ink: #c9adff;
+
+  --td-white: #f7f5fb;
+  --td-mist: #b8adcf;
+  --td-mist-dim: #7c7195;
+
+  --td-signal: #35e2b8;
+  --td-alert: #ff6d5c;
+}
+
+@theme inline {
+  --color-black: var(--td-black);
+  --color-black-raised: var(--td-black-raised);
+  --color-black-card: var(--td-black-card);
+  --color-line: var(--td-line);
+  --color-line-soft: var(--td-line-soft);
+
+  --color-purple: var(--td-purple);
+  --color-purple-strong: var(--td-purple-strong);
+  --color-purple-deep: var(--td-purple-deep);
+  --color-purple-ink: var(--td-purple-ink);
+
+  --color-white: var(--td-white);
+  --color-mist: var(--td-mist);
+  --color-mist-dim: var(--td-mist-dim);
+
+  --color-signal: var(--td-signal);
+  --color-alert: var(--td-alert);
+
+  --font-display: var(--font-chakra);
+  --font-sans: var(--font-jakarta);
+  --font-mono: var(--font-plex-mono);
+}
+
+html {
+  background: var(--td-black);
+  color-scheme: dark;
+}
+
+body {
+  background: var(--td-black);
+  color: var(--td-white);
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+::selection {
+  background: var(--td-purple);
+  color: var(--td-white);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--td-purple-strong);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.radar-grid {
+  background-image:
+    linear-gradient(var(--td-line-soft) 1px, transparent 1px),
+    linear-gradient(90deg, var(--td-line-soft) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@keyframes td-ping {
+  0% {
+    transform: scale(0.35);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+@keyframes td-sweep {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes td-blip {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  15%,
+  70% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes td-dash {
+  to {
+    stroke-dashoffset: 0;
+  }
+}

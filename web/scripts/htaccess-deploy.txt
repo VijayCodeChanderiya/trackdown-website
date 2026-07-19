@@ -1,0 +1,7 @@
+PassengerAppRoot "/home/u658008705/domains/trackdown.in/public_html"
+PassengerBaseURI "/"
+PassengerNodejs "/opt/alt/alt-nodejs20/root/usr/bin/node"
+PassengerAppType node
+PassengerStartupFile server.js
+PassengerAppEnv production
+PassengerFriendlyErrorPages off
