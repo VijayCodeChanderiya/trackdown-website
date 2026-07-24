@@ -7,6 +7,8 @@ import { db } from "@/lib/db";
 import { verifySession } from "@/lib/dal";
 import { Prisma } from "@/generated/prisma/client";
 import { parseSpecsText } from "@/lib/specs";
+import { parseFaqsText } from "@/lib/faqs";
+import { parseImagesJson } from "@/lib/images";
 
 const CATEGORY_PATHS: Record<string, string> = {
   TRACKER: "/products/gps-trackers",
@@ -25,7 +27,8 @@ const ProductSchema = z.object({
   description: z.string().min(1, "Description is required."),
   priceLabel: z.string().min(1, "Price label is required."),
   specsText: z.string().optional(),
-  image: z.string().optional(),
+  faqsText: z.string().optional(),
+  images: z.string().optional(),
   published: z.coerce.boolean().default(false),
   sortOrder: z.coerce.number().int().default(0),
 });
@@ -41,22 +44,31 @@ function parseForm(formData: FormData) {
     description: formData.get("description"),
     priceLabel: formData.get("priceLabel"),
     specsText: formData.get("specsText") || "",
-    image: formData.get("image") || undefined,
+    faqsText: formData.get("faqsText") || "",
+    images: formData.get("images") || "[]",
     published: formData.get("published") === "on",
     sortOrder: formData.get("sortOrder") || 0,
   });
   if (!result.success) return result;
 
-  const { specsText, ...rest } = result.data;
+  const { specsText, faqsText, images, ...rest } = result.data;
   return {
     success: true as const,
-    data: { ...rest, specs: JSON.stringify(parseSpecsText(specsText ?? "")) },
+    data: {
+      ...rest,
+      specs: JSON.stringify(parseSpecsText(specsText ?? "")),
+      faqs: JSON.stringify(parseFaqsText(faqsText ?? "")),
+      images: JSON.stringify(parseImagesJson(images)),
+    },
   };
 }
 
-function revalidateProducts(category?: string) {
+function revalidateProducts(category?: string, slug?: string) {
   revalidatePath("/admin/products");
-  if (category && CATEGORY_PATHS[category]) revalidatePath(CATEGORY_PATHS[category]);
+  if (category && CATEGORY_PATHS[category]) {
+    revalidatePath(CATEGORY_PATHS[category]);
+    if (slug) revalidatePath(`${CATEGORY_PATHS[category]}/${slug}`);
+  }
 }
 
 export async function createProduct(_prevState: ProductFormState, formData: FormData): Promise<ProductFormState> {
@@ -76,7 +88,7 @@ export async function createProduct(_prevState: ProductFormState, formData: Form
     throw err;
   }
 
-  revalidateProducts(parsed.data.category);
+  revalidateProducts(parsed.data.category, parsed.data.slug);
   redirect("/admin/products");
 }
 
@@ -101,7 +113,7 @@ export async function updateProduct(
     throw err;
   }
 
-  revalidateProducts(parsed.data.category);
+  revalidateProducts(parsed.data.category, parsed.data.slug);
   redirect("/admin/products");
 }
 

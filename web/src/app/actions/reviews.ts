@@ -12,6 +12,7 @@ const ReviewSchema = z.object({
   rating: z.coerce.number().int().min(1).max(5),
   quote: z.string().min(1, "Quote is required."),
   published: z.coerce.boolean().default(false),
+  productId: z.string().optional(),
 });
 
 export type ReviewFormState = { error?: string } | undefined;
@@ -23,13 +24,26 @@ function parseForm(formData: FormData) {
     rating: formData.get("rating") || 5,
     quote: formData.get("quote"),
     published: formData.get("published") === "on",
+    productId: formData.get("productId") || undefined,
   });
 }
 
-function revalidateReviews() {
+const CATEGORY_PATHS: Record<string, string> = {
+  TRACKER: "/products/gps-trackers",
+  DASHCAM: "/products/dash-cams",
+  SOFTWARE: "/products/fleet-software",
+};
+
+async function revalidateReviews(productId?: string) {
   revalidatePath("/admin/reviews");
   revalidatePath("/");
   revalidatePath("/case-studies");
+  if (productId) {
+    const product = await db.product.findUnique({ where: { id: productId }, select: { slug: true, category: true } });
+    if (product && CATEGORY_PATHS[product.category]) {
+      revalidatePath(`${CATEGORY_PATHS[product.category]}/${product.slug}`);
+    }
+  }
 }
 
 export async function createReview(_prevState: ReviewFormState, formData: FormData): Promise<ReviewFormState> {
@@ -41,7 +55,7 @@ export async function createReview(_prevState: ReviewFormState, formData: FormDa
   }
 
   await db.review.create({ data: parsed.data });
-  revalidateReviews();
+  await revalidateReviews(parsed.data.productId);
   redirect("/admin/reviews");
 }
 
@@ -58,12 +72,12 @@ export async function updateReview(
   }
 
   await db.review.update({ where: { id }, data: parsed.data });
-  revalidateReviews();
+  await revalidateReviews(parsed.data.productId);
   redirect("/admin/reviews");
 }
 
 export async function deleteReview(id: string) {
   await verifySession();
-  await db.review.delete({ where: { id } });
-  revalidateReviews();
+  const review = await db.review.delete({ where: { id } });
+  await revalidateReviews(review.productId ?? undefined);
 }

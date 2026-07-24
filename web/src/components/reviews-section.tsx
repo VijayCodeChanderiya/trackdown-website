@@ -5,7 +5,7 @@ import { db } from "@/lib/db";
 
 export async function ReviewsSection() {
   const reviews = await db.review.findMany({
-    where: { published: true },
+    where: { published: true, productId: null },
     orderBy: { createdAt: "desc" },
     take: 6,
   });

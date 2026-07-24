@@ -2,9 +2,11 @@
 
 import { useActionState, useState } from "react";
 import { AdminTextarea, AdminCheckbox, AdminSubmitButton, AdminField, AdminSelect } from "@/components/admin/fields";
-import { ImageUploadField } from "@/components/admin/image-upload-field";
+import { MultiImageUploadField } from "@/components/admin/multi-image-upload-field";
 import { slugify } from "@/lib/slugify";
 import { specsToText, parseSpecsJson } from "@/lib/specs";
+import { faqsToText, parseFaqsJson } from "@/lib/faqs";
+import { parseImagesJson } from "@/lib/images";
 import { createProduct, updateProduct, type ProductFormState } from "@/app/actions/products";
 import type { Product } from "@/generated/prisma/client";
 
@@ -66,13 +68,24 @@ export function ProductForm({ product }: { product?: Product }) {
       <AdminField label="Tagline" name="tagline" required defaultValue={product?.tagline} placeholder="e.g. Commercial & mandated vehicles" />
       <AdminTextarea label="Description" name="description" required rows={3} defaultValue={product?.description} />
       <AdminField label="Price label" name="priceLabel" required defaultValue={product?.priceLabel ?? "Request pricing"} />
-      <ImageUploadField name="image" label="Product image (optional)" defaultValue={product?.image} />
+      <MultiImageUploadField
+        name="images"
+        label="Product photos (optional, multiple)"
+        defaultValue={product ? parseImagesJson(product.images) : []}
+      />
       <AdminTextarea
         label="Specs (one per line — Label: Value)"
         name="specsText"
         rows={5}
         defaultValue={product ? specsToText(parseSpecsJson(product.specs)) : ""}
         placeholder={"AIS-140 certified: Yes\nInstall type: Wired, professional"}
+      />
+      <AdminTextarea
+        label="FAQs (Q: / A: pairs, one blank line between each)"
+        name="faqsText"
+        rows={6}
+        defaultValue={product ? faqsToText(parseFaqsJson(product.faqs)) : ""}
+        placeholder={"Q: Does this work without a SIM card?\nA: No, it needs an active data SIM for live tracking.\n\nQ: How long does installation take?\nA: Most installs take 30–45 minutes."}
       />
       <div className="grid grid-cols-2 gap-5 items-end">
         <AdminField label="Sort order" name="sortOrder" type="number" defaultValue={product?.sortOrder ?? 0} />

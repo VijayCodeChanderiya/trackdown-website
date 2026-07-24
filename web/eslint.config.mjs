@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Plain CommonJS entry point for Hostinger's Passenger runtime —
+    // intentionally not part of the TS/ESM app bundle.
+    "server.js",
   ]),
 ]);
 

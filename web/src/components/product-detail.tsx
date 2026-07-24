@@ -1,14 +1,20 @@
 import Link from "next/link";
+import { Star } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { FinalCta } from "@/components/final-cta";
 import { SpecTable } from "@/components/spec-table";
 import { Button } from "@/components/ui/button";
 import { IconArrow, IconShield } from "@/components/icons";
+import { FaqAccordion } from "@/components/faq-accordion";
+import { ProductGallery } from "@/components/product-gallery";
 import { site } from "@/lib/site";
 import { parseSpecsJson } from "@/lib/specs";
+import { parseFaqsJson } from "@/lib/faqs";
+import { parseImagesJson } from "@/lib/images";
+import { db } from "@/lib/db";
 import type { Product } from "@/generated/prisma/client";
 
-export function ProductDetail({
+export async function ProductDetail({
   product,
   backHref,
   backLabel,
@@ -18,6 +24,12 @@ export function ProductDetail({
   backLabel: string;
 }) {
   const specs = parseSpecsJson(product.specs);
+  const faqs = parseFaqsJson(product.faqs);
+  const images = parseImagesJson(product.images);
+  const reviews = await db.review.findMany({
+    where: { productId: product.id, published: true },
+    orderBy: { createdAt: "desc" },
+  });
   const whatsappHref = `https://wa.me/${site.whatsappHref.match(/\d+/)?.[0] ?? ""}?text=${encodeURIComponent(
     `Hi Trackdown, I'd like pricing and availability for the ${product.name}.`
   )}`;
@@ -49,19 +61,45 @@ export function ProductDetail({
             </Button>
           </div>
 
-          {product.image ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={product.image} alt={product.name} className="mt-10 w-full rounded-sm border border-line" />
-          ) : (
-            <div className="mt-10 border border-line rounded-sm bg-black-raised flex justify-center py-14">
-              <IconShield className="w-20 h-20 text-purple-strong" />
-            </div>
-          )}
+          <ProductGallery
+            images={images}
+            alt={product.name}
+            fallback={<IconShield className="w-20 h-20 text-purple-strong" />}
+          />
 
           {specs.length > 0 ? (
             <div className="mt-10">
               <h2 className="font-display font-semibold text-lg mb-4">Specifications</h2>
               <SpecTable columns={["Value"]} rows={specs.map((s) => [s.label, s.value])} />
+            </div>
+          ) : null}
+
+          {faqs.length > 0 ? (
+            <div className="mt-10">
+              <h2 className="font-display font-semibold text-lg mb-4">Frequently asked questions</h2>
+              <FaqAccordion items={faqs} />
+            </div>
+          ) : null}
+
+          {reviews.length > 0 ? (
+            <div className="mt-10">
+              <h2 className="font-display font-semibold text-lg mb-4">Customer reviews</h2>
+              <div className="grid sm:grid-cols-2 gap-5">
+                {reviews.map((r) => (
+                  <div key={r.id} className="border border-line rounded-sm p-5 bg-black-raised flex flex-col">
+                    <div className="flex items-center gap-0.5">
+                      {Array.from({ length: r.rating }).map((_, i) => (
+                        <Star key={i} className="w-3.5 h-3.5 text-signal fill-signal" strokeWidth={0} />
+                      ))}
+                    </div>
+                    <p className="mt-3 text-sm text-white/85 leading-relaxed flex-1">&ldquo;{r.quote}&rdquo;</p>
+                    <div className="mt-4 pt-4 border-t border-line-soft">
+                      <span className="block text-sm font-semibold text-white">{r.authorName}</span>
+                      {r.authorRole ? <span className="block text-xs text-mist-dim mt-0.5">{r.authorRole}</span> : null}
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           ) : null}
         </Container>

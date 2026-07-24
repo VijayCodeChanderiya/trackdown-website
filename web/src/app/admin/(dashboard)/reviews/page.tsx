@@ -5,7 +5,10 @@ import { DeleteButton } from "@/components/admin/delete-button";
 import { Plus, Pencil, Star } from "lucide-react";
 
 export default async function AdminReviewsListPage() {
-  const reviews = await db.review.findMany({ orderBy: { createdAt: "desc" } });
+  const reviews = await db.review.findMany({
+    orderBy: { createdAt: "desc" },
+    include: { product: { select: { name: true } } },
+  });
 
   return (
     <div>
@@ -42,6 +45,11 @@ export default async function AdminReviewsListPage() {
                 >
                   {r.published ? "Published" : "Hidden"}
                 </span>
+                {r.product ? (
+                  <span className="font-mono text-[10px] uppercase tracking-wide px-2 py-0.5 rounded-sm text-purple-ink bg-purple/10">
+                    {r.product.name}
+                  </span>
+                ) : null}
               </div>
               <p className="mt-2 text-sm text-mist leading-relaxed">{r.quote}</p>
             </div>
