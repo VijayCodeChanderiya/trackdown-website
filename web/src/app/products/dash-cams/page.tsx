@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { PageHero } from "@/components/page-hero";
@@ -63,13 +64,17 @@ export default async function DashCamsPage() {
           {models.length > 0 ? (
             <div className="mt-10 grid sm:grid-cols-3 gap-5">
               {models.map((m) => (
-                <div key={m.id} className="border border-line rounded-sm p-6 bg-black-raised flex flex-col">
+                <Link
+                  key={m.id}
+                  href={`/products/dash-cams/${m.slug}`}
+                  className="border border-line rounded-sm p-6 bg-black-raised flex flex-col hover:border-purple-strong transition-colors"
+                >
                   <IconCam className="w-7 h-7 text-purple-strong" />
                   <h3 className="font-display font-semibold text-base mt-4">{m.name}</h3>
                   <span className="font-mono text-[11px] uppercase tracking-wide text-signal mt-1">{m.tagline}</span>
                   <p className="mt-3 text-sm text-mist leading-relaxed flex-1">{m.description}</p>
                   <span className="mt-3 font-mono text-xs text-mist-dim">{m.priceLabel}</span>
-                </div>
+                </Link>
               ))}
             </div>
           ) : null}

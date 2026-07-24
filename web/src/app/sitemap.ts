@@ -31,9 +31,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: route === "" ? 1 : 0.7,
   }));
 
-  const [posts, newsItems] = await Promise.all([
+  const [posts, newsItems, products] = await Promise.all([
     db.blogPost.findMany({ where: { published: true }, select: { slug: true, updatedAt: true } }),
     db.newsItem.findMany({ where: { published: true }, select: { slug: true, updatedAt: true } }),
+    db.product.findMany({ where: { published: true }, select: { slug: true, category: true, updatedAt: true } }),
   ]);
 
   const postEntries = posts.map((p) => ({
@@ -50,5 +51,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.5,
   }));
 
-  return [...staticEntries, ...postEntries, ...newsEntries];
+  const categoryPaths: Record<string, string> = {
+    TRACKER: "gps-trackers",
+    DASHCAM: "dash-cams",
+    SOFTWARE: "fleet-software",
+  };
+
+  const productEntries = products.map((p) => ({
+    url: `${base}/products/${categoryPaths[p.category]}/${p.slug}`,
+    lastModified: p.updatedAt,
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }));
+
+  return [...staticEntries, ...postEntries, ...newsEntries, ...productEntries];
 }

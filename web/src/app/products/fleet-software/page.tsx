@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { PageHero } from "@/components/page-hero";
@@ -110,13 +111,17 @@ export default async function FleetSoftwarePage() {
             <SectionHeading eyebrow="Software plans" title="Choose the plan that fits your fleet" />
             <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {plans.map((p) => (
-                <div key={p.id} className="border border-line rounded-sm p-6 bg-black-raised flex flex-col">
+                <Link
+                  key={p.id}
+                  href={`/products/fleet-software/${p.slug}`}
+                  className="border border-line rounded-sm p-6 bg-black-raised flex flex-col hover:border-purple-strong transition-colors"
+                >
                   <IconGrid className="w-7 h-7 text-purple-strong" />
                   <h3 className="font-display font-semibold text-base mt-4">{p.name}</h3>
                   <span className="font-mono text-[11px] uppercase tracking-wide text-signal mt-1">{p.tagline}</span>
                   <p className="mt-3 text-sm text-mist leading-relaxed flex-1">{p.description}</p>
                   <span className="mt-3 font-mono text-xs text-mist-dim">{p.priceLabel}</span>
-                </div>
+                </Link>
               ))}
             </div>
           </Container>

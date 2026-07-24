@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { PageHero } from "@/components/page-hero";
@@ -75,13 +76,17 @@ export default async function GpsTrackersPage() {
           {devices.length > 0 ? (
             <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
               {devices.map((d) => (
-                <div key={d.id} className="border border-line rounded-sm p-6 bg-black-raised flex flex-col">
+                <Link
+                  key={d.id}
+                  href={`/products/gps-trackers/${d.slug}`}
+                  className="border border-line rounded-sm p-6 bg-black-raised flex flex-col hover:border-purple-strong transition-colors"
+                >
                   <IconShield className="w-7 h-7 text-purple-strong" />
                   <h3 className="font-display font-semibold text-base mt-4">{d.name}</h3>
                   <span className="font-mono text-[11px] uppercase tracking-wide text-signal mt-1">{d.tagline}</span>
                   <p className="mt-3 text-sm text-mist leading-relaxed flex-1">{d.description}</p>
                   <span className="mt-3 font-mono text-xs text-mist-dim">{d.priceLabel}</span>
-                </div>
+                </Link>
               ))}
             </div>
           ) : null}

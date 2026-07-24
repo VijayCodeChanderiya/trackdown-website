@@ -78,6 +78,19 @@ ssh -o BatchMode=yes "$SSH_HOST" "
     echo 'export GOMAXPROCS=1'
     echo 'npm install --no-audit --no-fund'
   fi)
+  # Prisma 7's new client generator (custom `output` path) references
+  # itself internally as a hashed package name (@prisma/client-<hash>)
+  # that npm never actually installs anywhere — nothing creates it.
+  # Without this, every DB-touching route 500s with 'Cannot find module'.
+  # The hash can differ per build, so detect it fresh each deploy and
+  # symlink it to the real @prisma/client package (identical shape).
+  for pkg in \$(grep -rho '@prisma/client-[a-f0-9]\{16\}' .next --include='*.nft.json' 2>/dev/null | sort -u); do
+    target=\"node_modules/\$pkg\"
+    if [ ! -e \"\$target\" ]; then
+      ln -s \"\$(pwd)/node_modules/@prisma/client\" \"\$target\"
+      echo \"linked missing \$pkg -> @prisma/client\"
+    fi
+  done
   mkdir -p tmp
   touch tmp/restart.txt
 "
