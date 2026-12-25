@@ -1,0 +1,35 @@
+.sf__inner { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 48px; align-items: start; }
+.sf__ticks { list-style: none; margin-top: 24px; display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: var(--text-muted); }
+.sf__ticks li { display: flex; align-items: center; gap: 10px; }
+.sf__ticks svg { color: var(--primary); }
+
+.sf__card { padding: 28px; background: #fff; border: 1px solid var(--border); border-radius: var(--r-xl); box-shadow: var(--shadow-lg); }
+.sf__meta { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 10px; }
+.sf__progress { height: 6px; border-radius: var(--r-full); background: var(--overlay); overflow: hidden; margin-bottom: 24px; }
+.sf__progress div { height: 100%; background: var(--grad); transition: width 0.35s var(--ease); }
+.sf__card h3 { font-size: 20px; margin-bottom: 16px; }
+
+.sf__options { display: flex; flex-direction: column; gap: 10px; }
+.sf__option {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  width: 100%; padding: 14px 16px; text-align: left;
+  background: #fff; color: var(--text);
+  border: 1px solid var(--border-mid); border-radius: var(--r);
+}
+.sf__option:hover { border-color: var(--primary); background: var(--glass); }
+.sf__option span { display: flex; flex-direction: column; }
+.sf__option strong { font-size: 14.5px; font-weight: 600; }
+.sf__option small { font-size: 12.5px; color: var(--text-dim); }
+
+.sf__price { font-size: 14px; color: var(--text-muted); margin: -10px 0 18px; }
+.sf__benefits { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; font-size: 14px; }
+.sf__benefits li { display: flex; gap: 10px; align-items: center; }
+.sf__benefits svg { color: var(--success); }
+.sf__actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.sf__back { margin-top: 16px; background: none; font-size: 13px; color: var(--text-dim); }
+.sf__back:hover { color: var(--primary); }
+
+@media (max-width: 900px) {
+  .sf__inner { grid-template-columns: 1fr; gap: 32px; }
+  .sf__card { padding: 20px; }
+}

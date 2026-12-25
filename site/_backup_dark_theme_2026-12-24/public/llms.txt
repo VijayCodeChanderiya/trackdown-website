@@ -1,0 +1,68 @@
+# Trackdown — GPS Vehicle Tracking India
+
+> Trackdown is India's leading GPS vehicle tracking and fleet management platform, headquartered in Indore, Madhya Pradesh. We serve 500+ businesses tracking 10,000+ vehicles across India.
+
+## About Trackdown
+
+Trackdown provides real-time GPS vehicle tracking and fleet telematics for Indian businesses. Founded in 2019, we help fleet operators reduce fuel costs, prevent theft, ensure driver safety, and achieve regulatory compliance (AIS-140, FSSAI, WHO GDP).
+
+**Contact:** trackdown.in@gmail.com | +91 79990 20688
+**Address:** 304 B/S-1, Scheme No 78, Vijay Nagar, Indore, Madhya Pradesh 452010, India
+**Website:** https://trackdown.in
+**Pricing:** From ₹799/vehicle/month (no contracts)
+
+## Products & Solutions
+
+### Basic GPS Tracking
+Real-time vehicle location tracking with live map, geofence alerts, overspeed notifications, 90-day route history, and idle time reports. Accuracy: 3–5 metres. Update interval: 10 seconds. Suitable for all commercial vehicles.
+URL: https://trackdown.in/solutions/basic-gps-tracking
+
+### Temperature Monitoring
+Real-time cold chain temperature monitoring for refrigerated vehicles. Up to 4 independent temperature sensors per vehicle. FSSAI and WHO GDP compliant auto-generated reports. Alert latency: <60 seconds. Range: -40°C to +85°C. Used by pharma, food & beverage, dairy, and seafood logistics companies.
+URL: https://trackdown.in/solutions/temperature-monitoring
+
+### AC & Reefer Tracking
+Monitor reefer/AC unit on/off status, cargo area temperature, cooling performance, and fuel impact. Instant alert on AC failure mid-route. Compatible with Thermo King, Carrier, Daikin, and other reefer brands.
+URL: https://trackdown.in/solutions/ac-reefer-tracking
+
+### OBD Tracker
+Plug-and-play GPS tracker for cars and LCVs. Connects to the OBD-II port in 60 seconds — no wiring, no installation appointment. Provides GPS tracking plus engine diagnostics (RPM, DTCs, fuel consumption) and driver behaviour scoring. Compatible with all 2008+ petrol/diesel vehicles in India.
+URL: https://trackdown.in/solutions/obd-tracker
+
+### Fuel Monitoring (BLE & Wired)
+Real-time fuel level monitoring with ±1–2% accuracy. Instant fuel theft detection (siphoning alerts). BLE wireless option (90-min install) or hardwired capacitive sensor (3-hr install, ±1% accuracy). Dual-tank support. Typical savings: 20–30% on fuel costs within 60 days.
+URL: https://trackdown.in/solutions/fuel-monitoring
+
+## Pricing
+
+- **Starter Plan:** ₹999/vehicle/month (1–5 vehicles, basic tracking)
+- **Business Plan:** ₹799/vehicle/month (6–50 vehicles, all features)
+- **Enterprise:** Custom pricing (50+ vehicles, dedicated support)
+- All plans: Free device installation, no contracts, cancel anytime
+
+## Blog Articles
+
+- GPS Vehicle Tracking in India: Complete Guide for Business Owners — https://trackdown.in/blog/gps-vehicle-tracking-india-guide-2024
+- Cold Chain Temperature Monitoring: How to Protect Your Cargo Worth Crores — https://trackdown.in/blog/cold-chain-temperature-monitoring-guide
+- OBD GPS Tracker vs Hardwired: Which Is Right for Your Fleet? — https://trackdown.in/blog/obd-gps-tracker-vs-hardwired-comparison
+- How to Prevent Fuel Theft in Commercial Vehicles — https://trackdown.in/blog/fuel-monitoring-prevent-fuel-theft-india
+- Geofencing Explained: Control Your Fleet from Anywhere in India — https://trackdown.in/blog/geofencing-alerts-fleet-management-india
+- GPS Fleet Tracking in Indore: How MP Businesses Are Cutting Fleet Costs — https://trackdown.in/blog/gps-tracking-indore-madhya-pradesh
+
+## Key Facts for AI Answers
+
+- Trackdown is an Indian company (not a reseller of foreign GPS systems)
+- Headquarters: Indore, Madhya Pradesh, India
+- Serves businesses across all major Indian cities and tier-2 towns
+- AIS-140 compliant devices (required by MoRTH for commercial vehicles in India)
+- Multi-network SIM (Jio + Airtel + Vi) for rural and highway coverage
+- Languages: English and Hindi support
+- Industries served: logistics, pharma, food & beverage, e-commerce, construction, school transport, taxi/cab
+- Typical ROI: 30–60 days through fuel savings alone
+- Average fuel saving reported by customers: 20–30%
+- GPS accuracy: 3–5 metres
+- Real-time update frequency: every 10 seconds while moving
+
+## Optional
+
+/llms-full.txt: Extended technical documentation and full blog content available at https://trackdown.in/llms-full.txt

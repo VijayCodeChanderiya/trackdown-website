@@ -1,0 +1,99 @@
+.trip { background: #0B1430; padding: 88px 0 40px; }
+.trip__head { max-width: 640px; margin-bottom: 40px; }
+.trip__body { display: grid; grid-template-columns: 1.35fr 1fr; gap: 56px; align-items: start; }
+
+.trip__sticky { position: sticky; top: 92px; }
+.trip__stage {
+  position: relative;
+  height: min(640px, calc(100vh - 160px));
+  min-height: 420px;
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  background: #111C40;
+}
+.trip__stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(11,20,48,0.5) 0%, transparent 30%, transparent 48%, rgba(11,20,48,0.94) 88%);
+}
+.trip__stage > :not(.trip__photo) { z-index: 1; }
+.trip__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  scale: 1.08;
+  transition: opacity 0.7s var(--ease), scale 6s linear;
+}
+.trip__photo.is-active { opacity: 1; scale: 1; }
+.trip__note { margin-top: 10px; font-size: 12px; color: var(--text-dim); }
+
+.trip__clock { position: absolute; top: 20px; left: 24px; }
+.trip__clock b { display: block; font-family: var(--font-display); font-size: 40px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.trip__clock span { font-size: 14px; color: var(--text-muted); }
+
+.trip__alert {
+  position: absolute;
+  right: 20px;
+  bottom: 200px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: calc(100% - 40px);
+  padding: 12px 18px 12px 12px;
+  border-radius: 16px;
+  background: #fff;
+  color: #0E1630;
+  box-shadow: 0 18px 40px -12px rgba(0,0,0,0.55);
+  animation: alertIn 0.55s 0.15s var(--ease-spring) both;
+}
+@keyframes alertIn { from { opacity: 0; translate: 0 22px; scale: 0.94; } }
+.trip__alert > span { width: 38px; height: 38px; flex-shrink: 0; display: grid; place-items: center; border-radius: 11px; color: #fff; background: var(--primary); }
+.trip__alert--warn > span { background: #B45309; }
+.trip__alert--danger > span { background: #DC2626; }
+.trip__alert--ok > span { background: #047857; }
+.trip__alert b { display: block; font-size: 15px; line-height: 1.3; }
+.trip__alert small { font-size: 12.5px; color: #46506E; }
+
+.trip__track { position: absolute; left: 24px; right: 24px; bottom: 18px; }
+.trip__track > svg { display: block; width: 100%; height: auto; overflow: visible; }
+.trip__route { fill: none; stroke: rgba(255,255,255,0.3); stroke-width: 3; stroke-linecap: round; }
+.trip__route--done { stroke: #FF5763; stroke-dasharray: 1; }
+.trip__halo { fill: rgba(229,35,47,0.4); animation: halo 1.8s ease-out infinite; }
+@keyframes halo { from { r: 6px; opacity: 1; } to { r: 20px; opacity: 0; } }
+.trip__temp { display: grid; grid-template-columns: 118px 1fr; gap: 14px; align-items: center; margin-top: 12px; font-size: 13px; color: var(--text-muted); }
+.trip__temp b { color: #86EFAC; font-variant-numeric: tabular-nums; transition: color 0.3s; }
+.trip__temp b.is-hot { color: #FF8B93; }
+.trip__temp svg { width: 100%; height: 40px; }
+.trip__temp path { fill: none; stroke: #7DD3FC; stroke-width: 2; }
+
+.trip__steps { list-style: none; padding: 4vh 0 24vh; }
+.trip__steps li { min-height: 74vh; display: flex; align-items: center; opacity: 0.35; transition: opacity 0.4s; }
+.trip__steps li.is-active { opacity: 1; }
+.trip__time { font-size: 14px; font-weight: 600; color: #FF8B93; font-variant-numeric: tabular-nums; }
+.trip__steps h3 { font-size: clamp(24px, 2.6vw, 32px); margin: 8px 0 12px; }
+.trip__steps p { font-size: 17px; color: var(--text-muted); max-width: 420px; }
+
+@media (max-width: 900px) {
+  .trip { padding-top: 64px; }
+  .trip__body { display: block; }
+  .trip__sticky { top: 68px; z-index: 2; margin: 0 -24px; background: #0B1430; padding-bottom: 6px; }
+  .trip__stage { height: 50vh; min-height: 330px; border-radius: 0; }
+  .trip__note { padding: 0 24px; margin-top: 6px; }
+  .trip__clock { top: 14px; }
+  .trip__clock b { font-size: 30px; }
+  .trip__alert { bottom: 122px; right: 16px; }
+  .trip__track { bottom: 10px; }
+  .trip__temp { margin-top: 4px; }
+  .trip__temp svg { height: 26px; }
+  .trip__steps { padding: 0 0 8vh; }
+  .trip__steps li { min-height: 46vh; }
+  .trip__steps p { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trip__photo, .trip__steps li { transition: none; scale: 1; }
+  .trip__alert, .trip__halo { animation: none; }
+}

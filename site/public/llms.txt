@@ -1,0 +1,25 @@
+# Trackdown
+
+> Trackdown is a GPS vehicle tracking and fleet monitoring company in Indore, Madhya Pradesh. It offers smart waste management for municipalities and contractors, school bus tracking with a parent app, and live tracking, fuel, temperature, reefer and OBD monitoring for business fleets in India.
+
+Contact: trackdown.in@gmail.com, +91 79990 20688
+Address: 304 B/S-1, Scheme No 78, Vijay Nagar, Indore, Madhya Pradesh 452010, India
+
+## Highlighted solutions
+
+- [Smart Waste Management](https://trackdown.in/solutions/smart-waste-management): live tracking of garbage vehicles, proof of pickup by photo, QR or RFID, missed-point alerts, and reports by zone and ward
+- [Smart School Bus](https://trackdown.in/solutions/smart-school-bus): live bus tracking, parent app with arrival alerts, boarding attendance, SOS and route planning
+
+## Fleet solutions
+
+- [Basic GPS Tracking](https://trackdown.in/solutions/basic-gps-tracking): from ₹999 per vehicle per month
+- [Fuel Monitoring](https://trackdown.in/solutions/fuel-monitoring): from ₹1,299 per vehicle per month
+- [Temperature Monitoring](https://trackdown.in/solutions/temperature-monitoring): from ₹1,499 per vehicle per month
+- [AC and Reefer Tracking](https://trackdown.in/solutions/ac-reefer-tracking): from ₹1,699 per vehicle per month
+- [OBD Tracker](https://trackdown.in/solutions/obd-tracker): from ₹799 per vehicle per month
+
+## Guides
+
+- [SWM Rules 2026: GPS on garbage vehicles](https://trackdown.in/blog/swm-rules-2026-gps-tracking-garbage-vehicles)
+- [School bus GPS and CCTV rules in Madhya Pradesh](https://trackdown.in/blog/school-bus-gps-cctv-rules-madhya-pradesh)
+- [All articles](https://trackdown.in/blog)

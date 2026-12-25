@@ -1,0 +1,192 @@
+.wa {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+/* Trigger button */
+.wa__trigger {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #25D366;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  box-shadow: 0 6px 24px rgba(37, 211, 102, 0.45), 0 2px 8px rgba(0,0,0,0.3);
+  transition: transform 0.25s var(--ease-spring), box-shadow 0.2s;
+  animation: waEntrance 0.6s 1.5s var(--ease-spring) both;
+}
+
+@keyframes waEntrance {
+  from { transform: scale(0); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+.wa__trigger:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 32px rgba(37, 211, 102, 0.55), 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.wa--open .wa__trigger {
+  background: var(--overlay);
+  box-shadow: var(--shadow);
+}
+
+/* Tooltip */
+.wa__tooltip {
+  position: absolute;
+  right: 70px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--bg-3);
+  border: 1px solid var(--border-mid);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: var(--r-sm);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.wa__trigger:hover .wa__tooltip { opacity: 1; }
+
+/* Menu */
+.wa__menu {
+  background: var(--bg-2);
+  border: 1px solid var(--border-mid);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  width: 300px;
+  box-shadow: var(--shadow-lg);
+  animation: menuIn 0.3s var(--ease-spring);
+  transform-origin: bottom right;
+}
+
+@keyframes menuIn {
+  from { transform: scale(0.85); opacity: 0; }
+  to   { transform: scale(1);    opacity: 1; }
+}
+
+/* Header */
+.wa__header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  background: #075E54;
+}
+
+.wa__avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 800;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.wa__name {
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.2;
+}
+
+.wa__status {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: rgba(255,255,255,0.7);
+  margin-top: 2px;
+}
+
+.wa__status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #25D366;
+  animation: livePulse 1.5s ease-in-out infinite;
+}
+
+@keyframes livePulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+/* Chat bubble */
+.wa__bubble {
+  padding: 14px 16px;
+  background: rgba(255,255,255,0.03);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.wa__bubble p {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* Options */
+.wa__options {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.wa__option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  transition: background 0.15s;
+  text-decoration: none;
+  border-top: 1px solid var(--border);
+}
+.wa__option:hover { background: var(--glass-hover); }
+
+.wa__option--wa  { color: #25D366; }
+.wa__option--call { color: var(--primary); }
+
+@media (max-width: 480px) {
+  .wa { bottom: 20px; right: 16px; }
+  .wa__menu { width: 270px; }
+}
+
+/* Phones get a fixed bar instead of the round button */
+.bar { display: none; }
+@media (max-width: 760px) {
+  .wa { display: none; }
+  .bar {
+    position: fixed; inset: auto 0 0 0; z-index: 90;
+    display: grid; grid-template-columns: 1fr 1.25fr 1.25fr; gap: 8px;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+    background: #fff; border-top: 1px solid var(--border-mid);
+  }
+  .bar a { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 46px; border-radius: var(--r-sm); font-size: 15px; font-weight: 600; color: var(--text); background: var(--bg-3); }
+  .bar .bar__demo { background: var(--accent); color: #fff; }
+}

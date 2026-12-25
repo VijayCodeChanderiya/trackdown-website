@@ -1,0 +1,43 @@
+.footer { background: var(--grad-hero); padding-top: 64px; }
+.footer__inner { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 48px; }
+
+.footer__logo { background: #fff; padding: 10px 14px; border-radius: var(--r); margin-bottom: 18px; }
+.footer__brand p { font-size: 14px; color: var(--text-muted); max-width: 300px; }
+
+.footer__head { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 18px; }
+.footer__links { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+.footer__links a { font-size: 14px; color: var(--text-muted); }
+.footer__links a:hover { color: #fff; }
+
+.footer__hq { border-top: 1px solid var(--border); padding-top: 32px; padding-bottom: 32px; }
+.footer__cards { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 16px; }
+.footer__card {
+  display: flex; gap: 14px; align-items: center;
+  padding: 18px;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+}
+.footer__card > span {
+  width: 40px; height: 40px; flex-shrink: 0;
+  display: grid; place-items: center;
+  border-radius: 10px;
+  background: rgba(229,35,47,0.22);
+}
+.footer__card strong { font-size: 14px; }
+.footer__card p { font-size: 13px; color: var(--text-muted); overflow-wrap: anywhere; }
+
+.footer__bottom {
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  border-top: 1px solid var(--border);
+  padding-top: 22px; padding-bottom: 96px;
+  font-size: 13px; color: var(--text-dim);
+}
+
+@media (max-width: 900px) {
+  .footer__inner { grid-template-columns: 1fr 1fr; }
+  .footer__cards { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .footer__inner { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,263 @@
+.solution-page { padding-top: 68px; }
+
+/* ── Hero ── */
+.sol-hero {
+  position: relative;
+  padding: 100px 0 80px;
+  background: #0E1A3E;
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+.sol-hero .container { position: relative; }
+.sol-hero__photo {
+  position: absolute; top: 0; right: 0; width: 62%; height: 100%; object-fit: cover;
+  mask-image: linear-gradient(90deg, transparent, #000 58%);
+  animation: solPhoto 1.6s var(--ease) both;
+}
+@keyframes solPhoto { from { opacity: 0; scale: 1.08; } }
+.sol-hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--glass);
+  border: 1px solid var(--border-mid);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 24px;
+}
+.sol-hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 5vw, 54px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  max-width: 640px;
+  margin-bottom: 20px;
+}
+.sol-hero__sub {
+  font-size: clamp(16px, 2vw, 19px);
+  color: var(--text-muted);
+  line-height: 1.65;
+  max-width: 560px;
+  margin-bottom: 36px;
+}
+.sol-hero__actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 56px; }
+.btn-lg { padding: 14px 28px; font-size: 15px; }
+
+.sol-hero__stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  max-width: 560px;
+}
+.sol-hero__stat-num {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+.sol-hero__stat-label { font-size: 12px; color: var(--text-dim); margin-top: 2px; }
+
+/* ── Problem strip ── */
+.sol-problem {
+  background: var(--bg-2);
+  border-bottom: 1px solid var(--border);
+  padding: 60px 0;
+}
+.sol-problem__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+.sol-problem h2 { font-family: var(--font-display); font-size: 28px; font-weight: 700; margin-bottom: 16px; }
+.sol-problem p { color: var(--text-muted); line-height: 1.7; }
+.sol-problem__points { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.sol-problem__points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+.sol-problem__points li::before {
+  content: '';
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-top: 7px;
+}
+
+/* ── Features ── */
+.sol-features { padding: 96px 0; }
+.sol-features .section-label { text-align: center; margin-bottom: 12px; }
+.sol-features h2 { text-align: center; font-family: var(--font-display); font-size: clamp(26px,4vw,38px); font-weight: 700; margin-bottom: 60px; }
+
+.sol-feat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.sol-feat-card {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+.sol-feat-card:hover { border-color: rgba(59,130,246,0.4); box-shadow: 0 8px 32px rgba(59,130,246,0.1); }
+.sol-feat-card__icon {
+  width: 48px; height: 48px;
+  background: rgba(59,130,246,0.12);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  margin-bottom: 16px;
+}
+.sol-feat-card h3 { font-family: var(--font-display); font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+.sol-feat-card p { font-size: 13.5px; color: var(--text-muted); line-height: 1.65; }
+
+/* ── How it works ── */
+.sol-how {
+  background: var(--bg-2);
+  padding: 80px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.sol-how h2 { text-align: center; font-family: var(--font-display); font-size: clamp(24px,3.5vw,34px); font-weight: 700; margin-bottom: 56px; }
+.sol-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  position: relative;
+}
+.sol-step { text-align: center; }
+.sol-step__num {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: var(--grad);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 18px;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 20px;
+}
+.sol-step h3 { font-family: var(--font-display); font-size: 17px; font-weight: 700; margin-bottom: 10px; }
+.sol-step p { font-size: 13.5px; color: var(--text-muted); line-height: 1.65; }
+
+/* ── Use cases ── */
+.sol-usecases { padding: 80px 0; }
+.sol-usecases h2 { text-align: center; font-family: var(--font-display); font-size: clamp(24px,3.5vw,34px); font-weight: 700; margin-bottom: 48px; }
+.sol-uc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+.sol-uc-card {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px 20px;
+  text-align: center;
+  transition: border-color 0.2s;
+}
+.sol-uc-card:hover { border-color: var(--primary); }
+.sol-uc-card__icon { font-size: 32px; margin-bottom: 10px; }
+.sol-uc-card h3 { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+.sol-uc-card p { font-size: 12px; color: var(--text-dim); line-height: 1.5; }
+
+/* ── Specs ── */
+.sol-specs {
+  background: var(--bg-2);
+  padding: 72px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.sol-specs h2 { font-family: var(--font-display); font-size: 26px; font-weight: 700; margin-bottom: 32px; }
+.sol-spec-table { width: 100%; border-collapse: collapse; }
+.sol-spec-table th,
+.sol-spec-table td { text-align: left; padding: 14px 18px; border-bottom: 1px solid var(--border); font-size: 14px; }
+.sol-spec-table th { font-weight: 600; color: var(--text-dim); background: var(--bg-3); width: 40%; }
+.sol-spec-table td { color: var(--text-muted); }
+.sol-spec-table tr:last-child th,
+.sol-spec-table tr:last-child td { border-bottom: none; }
+
+/* ── Comparison (fuel page) ── */
+.sol-compare { padding: 72px 0; }
+.sol-compare h2 { text-align: center; font-family: var(--font-display); font-size: 28px; font-weight: 700; margin-bottom: 48px; }
+.sol-compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.sol-compare-card {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 32px;
+}
+.sol-compare-card--primary { border-color: rgba(59,130,246,0.4); }
+.sol-compare-card h3 { font-family: var(--font-display); font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+.sol-compare-card .sol-compare-badge {
+  display: inline-block;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+  padding: 3px 10px; border-radius: 999px; margin-bottom: 20px;
+  background: rgba(34,211,238,0.12); color: var(--accent);
+}
+.sol-compare-card ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.sol-compare-card ul li { display: flex; align-items: flex-start; gap: 10px; font-size: 13.5px; color: var(--text-muted); }
+.sol-compare-card ul li::before { content: '✓'; color: var(--accent); font-weight: 700; flex-shrink: 0; }
+
+/* ── FAQ ── */
+.sol-faq { padding: 80px 0; }
+.sol-faq .section-label { margin-bottom: 12px; }
+.sol-faq h2 { font-family: var(--font-display); font-size: clamp(24px,3.5vw,34px); font-weight: 700; margin-bottom: 48px; }
+.sol-faq-list { display: flex; flex-direction: column; gap: 0; max-width: 800px; }
+.sol-faq-item { border-bottom: 1px solid var(--border); }
+.sol-faq-item:first-child { border-top: 1px solid var(--border); }
+.sol-faq-q {
+  display: flex; align-items: center; justify-content: space-between;
+  width: 100%; background: none; border: none; cursor: pointer;
+  padding: 20px 0; gap: 16px;
+  font-family: var(--font-body); font-size: 15px; font-weight: 600; color: var(--text);
+  text-align: left;
+}
+.sol-faq-icon { width: 24px; height: 24px; border-radius: 50%; background: var(--glass); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.sol-faq-icon svg { transition: transform 0.25s; }
+.sol-faq-item--open .sol-faq-icon svg { transform: rotate(45deg); }
+.sol-faq-a { max-height: 0; overflow: hidden; transition: max-height 0.35s var(--ease), padding 0.2s; }
+.sol-faq-item--open .sol-faq-a { max-height: 300px; padding-bottom: 20px; }
+.sol-faq-a p { font-size: 14px; color: var(--text-muted); line-height: 1.75; }
+
+/* ── CTA band ── */
+.sol-cta-band {
+  background: var(--grad-hero);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 72px 0;
+  text-align: center;
+}
+.sol-cta-band h2 { font-family: var(--font-display); font-size: clamp(24px,3.5vw,36px); font-weight: 800; margin-bottom: 12px; }
+.sol-cta-band p { font-size: 16px; color: var(--text-muted); margin-bottom: 32px; }
+.sol-cta-band .btn-row { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .sol-hero { padding-top: 0; }
+  .sol-hero__photo { position: static; width: 100%; height: auto; aspect-ratio: 16 / 9; max-height: 420px; mask-image: linear-gradient(0deg, transparent, #000 40%); }
+  .sol-feat-grid { grid-template-columns: repeat(2, 1fr); }
+  .sol-steps { grid-template-columns: 1fr; }
+  .sol-problem__inner { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .sol-hero__stats { grid-template-columns: repeat(2, 1fr); }
+  .sol-feat-grid { grid-template-columns: 1fr; }
+  .sol-compare-grid { grid-template-columns: 1fr; }
+  .sol-uc-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .sol-hero__photo { animation: none; } }
