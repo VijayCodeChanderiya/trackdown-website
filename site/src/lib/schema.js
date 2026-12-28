@@ -2,7 +2,7 @@ import { contact } from '../data/site'
 
 const BASE = 'https://trackdown.in'
 
-export const ORG = { '@type': 'Organization', '@id': `${BASE}/#organization`, name: 'Trackdown', url: BASE }
+export const ORG = { '@type': 'Organization', '@id': `${BASE}/#organization`, name: 'Trackdown', url: BASE, logo: `${BASE}/icon-512.png` }
 
 export const faqSchema = faqs => ({
   '@context': 'https://schema.org',
@@ -18,15 +18,17 @@ export const breadcrumb = (...trail) => ({
   })),
 })
 
+const point = (contactType, { phone }) => ({ '@type': 'ContactPoint', contactType, telephone: phone, areaServed: 'IN', availableLanguage: ['Hindi', 'English'] })
+
 export const localBusiness = {
   '@context': 'https://schema.org',
+  ...ORG,
   '@type': 'LocalBusiness',
-  '@id': `${BASE}/#organization`,
-  name: 'Trackdown',
-  url: BASE,
   image: `${BASE}/og-image.jpg`,
-  description: 'GPS vehicle tracking, smart waste management and school bus tracking, from Indore.',
-  telephone: '+91-79990-20688',
+  description: 'GPS devices, fuel monitoring, smart waste, school bus tracking and fleet software, from Indore.',
+  parentOrganization: { '@type': 'Organization', name: 'Velox Enterprises' },
+  telephone: contact.sales.phone,
+  contactPoint: [point('sales', contact.sales), point('customer support', contact.support)],
   email: contact.email,
   address: {
     '@type': 'PostalAddress',

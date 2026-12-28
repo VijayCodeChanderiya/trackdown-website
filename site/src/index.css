@@ -1,179 +1,170 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+/* Brand guide colours. Names follow the guide. */
 :root {
-  --bg:        #FFFFFF;
-  --bg-2:      #F5F7FC;
-  --bg-3:      #EDF1FA;
-  --overlay:   #E4EAF6;
+  --night:    #14222E;
+  --night-2:  #1D2F3D;
+  --signal:   #FF5022;
+  --daylight: #F2F5F7;
+  --haze:     #D3DBE1;
+  --diesel:   #566573;
 
-  --primary:        #1D4ED8;
-  --primary-hover:  #1E40AF;
-  --primary-dark:   #172F75;
-  --accent:         #D81E2C;
-  --accent-dark:    #A9121E;
-  --purple:         #4F46E5;
-  --success:        #047857;
-  --warning:        #B45309;
-  --danger:         #DC2626;
+  /* Vehicle status only. Never use these for decoration. */
+  --moving:   #12805C;
+  --idle:     #F2B01E;
+  --stopped:  #C2183C;
+  --nosignal: #6B7985;
 
-  --grad:      linear-gradient(135deg, #1E3A8A, #2563EB);
-  --grad-cta:  linear-gradient(135deg, #E5232F, #AE101D);
-  --grad-hero: linear-gradient(135deg, #14224A 0%, #1E3A8A 45%, #2A5BD7 100%);
-  --grad-soft: linear-gradient(135deg, rgba(37,99,235,0.1), rgba(37,99,235,0.03));
+  /* Maps in screens */
+  --map:  #E8ECF0;
+  --park: #D5E4DB;
 
-  --text:       #0E1630;
-  --text-muted: #46506E;
-  --text-dim:   #6A7391;
+  --bg:         #FFFFFF;
+  --bg-2:       var(--daylight);
+  --text:       var(--night);
+  --text-muted: var(--diesel);
+  --border:     var(--haze);
 
-  --border:      #E2E7F2;
-  --border-mid:  #CDD5E7;
-  --glass:       #F7F9FD;
-  --glass-hover: #EDF1FA;
-
-  --font-display: 'Inter Tight', system-ui, sans-serif;
-  --font-body:    'IBM Plex Sans', system-ui, sans-serif;
+  --font: 'Anek Latin', 'Anek Devanagari', system-ui, sans-serif;
 
   --r-sm: 8px;
   --r:    12px;
-  --r-lg: 16px;
-  --r-xl: 22px;
-  --r-full: 9999px;
+  --r-lg: 18px;
 
-  --shadow-sm:   0 1px 3px rgba(14,22,48,0.07);
-  --shadow:      0 10px 30px -12px rgba(14,22,48,0.18);
-  --shadow-lg:   0 24px 60px -24px rgba(20,34,74,0.3);
-  --shadow-blue: 0 14px 30px -14px rgba(174,16,29,0.55);
-
+  --shadow: 0 24px 56px -28px rgba(20,34,46,0.35);
   --ease: cubic-bezier(0.4,0,0.2,1);
-  --ease-spring: cubic-bezier(0.34,1.56,0.64,1);
+  --nav: 72px;
 }
 
-/* Blue bands: swap the text palette so everything inside stays readable */
-.on-dark, .sol-hero, .blog-hero, .article-hero, .sol-cta-band, .article-cta-band {
-  --text:        #FFFFFF;
-  --text-muted:  rgba(255,255,255,0.84);
-  --text-dim:    rgba(255,255,255,0.68);
-  --border:      rgba(255,255,255,0.14);
-  --border-mid:  rgba(255,255,255,0.32);
-  --glass:       rgba(255,255,255,0.08);
-  --glass-hover: rgba(255,255,255,0.14);
-  --primary-hover: #FFFFFF;
+.on-dark {
+  --bg:         var(--night);
+  --bg-2:       var(--night-2);
+  --text:       #FFFFFF;
+  --text-muted: #C3CDD5;
+  --border:     rgba(255,255,255,0.18);
+  background: var(--night);
   color: var(--text);
 }
 
-html { scroll-behavior: smooth; font-size: 16px; }
-
+html { scroll-behavior: smooth; }
 body {
-  font-family: var(--font-body);
+  font: 400 17px/1.45 var(--font);
   background: var(--bg);
   color: var(--text);
-  line-height: 1.6;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-display);
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-}
+/* Headlines are Expanded, smaller headings a little wide, numbers Expanded */
+h1, h2, h3, h4 { font-weight: 700; font-stretch: 112%; line-height: 1.15; text-wrap: balance; }
+h1, .title, .num { font-weight: 750; font-stretch: 125%; line-height: 1.04; letter-spacing: -0.015em; }
+.num { font-variant-numeric: tabular-nums; }
+[lang='hi'] { line-height: 1.35; letter-spacing: 0; }
 
 a { color: inherit; text-decoration: none; }
-button { font-family: var(--font-body); cursor: pointer; border: none; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
 img { max-width: 100%; display: block; }
-:focus-visible { outline: 2px solid #F59E0B; outline-offset: 2px; }
+svg { flex-shrink: 0; }
+:focus-visible { outline: 3px solid var(--night); outline-offset: 3px; border-radius: 4px; }
+.on-dark :focus-visible { outline-color: #fff; }
+.link { font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.link:hover { text-decoration-thickness: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
-.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-.section { padding: 88px 0; scroll-margin-top: 68px; }
-.section--alt { background: var(--bg-2); }
+.container { max-width: 1240px; margin: 0 auto; padding: 0 28px; }
+.section { padding: 104px 0; scroll-margin-top: var(--nav); }
+.section--alt { background: var(--daylight); }
+#demo, #check, #try, #features { scroll-margin-top: var(--nav); }
 
-.gradient-text {
-  background: var(--grad);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
+.section-head { max-width: 760px; margin-bottom: 48px; }
+.title { font-size: clamp(29px, 3.3vw, 44px); }
+.section-sub { margin-top: 16px; font-size: 19px; color: var(--text-muted); max-width: 620px; text-wrap: pretty; }
 
-.label, .section-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--primary);
-  padding: 6px 16px;
-  background: rgba(37,99,235,0.07);
-  border: 1px solid rgba(37,99,235,0.18);
-  border-radius: var(--r-full);
-  margin-bottom: 18px;
-}
-.on-dark .label, .blog-hero .section-label {
-  color: #fff;
-  background: rgba(255,255,255,0.1);
-  border-color: rgba(255,255,255,0.22);
-}
-
-.section-head { text-align: center; max-width: 720px; margin: 0 auto 48px; }
-.section-title { font-size: clamp(28px, 3.6vw, 42px); color: var(--text); margin-bottom: 14px; }
-.section-sub { font-size: 16.5px; color: var(--text-muted); line-height: 1.7; max-width: 640px; }
-.section-head .section-sub { margin: 0 auto; }
-
+/* Orange is the brake light: one main action per layout. Everything else is navy or an outline. */
 .btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 13px 26px;
-  border-radius: var(--r);
-  font-size: 15px;
-  font-weight: 600;
-  font-family: var(--font-body);
-  transition: transform 0.2s var(--ease), box-shadow 0.2s, background-color 0.2s, border-color 0.2s;
-  white-space: nowrap;
-  cursor: pointer;
-  border: 1px solid transparent;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 50px; padding: 12px 24px;
+  border: 1.5px solid transparent; border-radius: 10px;
+  font-size: 17px; font-weight: 650; line-height: 1.2; white-space: nowrap;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
 }
-.btn:hover { transform: translateY(-2px); }
-.btn-primary { background: var(--grad-cta); color: #fff; box-shadow: var(--shadow-blue); }
-.btn-blue { background: var(--grad); color: #fff; box-shadow: var(--shadow); }
-.btn-outline { background: transparent; color: var(--text); border-color: var(--border-mid); }
-.btn-outline:hover { background: var(--glass-hover); }
-.btn-ghost { background: var(--glass); color: var(--primary-hover); border-color: var(--border-mid); }
-.btn-ghost:hover { background: var(--glass-hover); }
+.btn-primary { background: var(--signal); color: var(--night); }
+.btn-primary:hover { background: #FF6B43; }
+.btn-dark { background: var(--night); color: #fff; }
+.btn-dark:hover { background: #2A4052; }
+.on-dark .btn-dark { background: #fff; color: var(--night); }
+.on-dark .btn-dark:hover { background: var(--haze); }
+.btn-outline { border-color: var(--night); }
+.btn-outline:hover { background: var(--night); color: #fff; }
+.on-dark .btn-outline { border-color: #fff; }
+.on-dark .btn-outline:hover { background: #fff; color: var(--night); }
+.btn:disabled { opacity: 0.45; cursor: default; pointer-events: none; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 14px; }
 
-.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); }
-.reveal.visible { opacity: 1; transform: translateY(0); }
-.reveal-delay-1 { transition-delay: 0.08s; }
-.reveal-delay-2 { transition-delay: 0.16s; }
-.reveal-delay-3 { transition-delay: 0.24s; }
-.reveal-delay-4 { transition-delay: 0.32s; }
+.ticks { list-style: none; display: grid; gap: 10px; }
+.ticks li { display: flex; gap: 10px; align-items: flex-start; }
+.ticks svg { margin-top: 3px; }
 
-.divider { height: 1px; background: var(--border); }
+/* A photo that always keeps its shape, so a locate ring can be pinned to one thing in it */
+.scene { position: relative; container-type: size; overflow: hidden; }
+.scene__frame { position: absolute; top: 50%; left: 50%; width: max(100cqw, 177.78cqh); aspect-ratio: 16 / 9; translate: -50% -50%; }
+.scene__frame--left { left: 0; translate: 0 -50%; }
+.scene__frame--right { left: auto; right: 0; translate: 0 -50%; }
+.scene__top { z-index: 1; }
+.scene__frame > img, .scene__frame > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ring { position: absolute; aspect-ratio: 1; translate: -50% -50%; overflow: visible; }
+.ring path { fill: none; stroke: #fff; stroke-width: 4px; vector-effect: non-scaling-stroke; }
+.ring circle { fill: var(--signal); }
 
-/* Scroll-in motion for every page. Pure CSS, so content is never left hidden:
-   browsers without scroll timelines simply show it. Uses translate/scale so hover transforms still work. */
+/* Page hero: same shape on every inner page */
+.phero { position: relative; overflow: clip; padding-top: var(--nav); }
+.phero__scene { position: absolute; inset: 0 0 0 auto; width: 66%; }
+.phero__scene::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #14222E 0%, rgba(20,34,46,0.72) 26%, rgba(20,34,46,0.12) 62%), linear-gradient(180deg, rgba(20,34,46,0.66), transparent 24%); }
+/* A little taller than the space and hung from the top, so the subject sits below the menu */
+.phero__scene .scene__frame { top: 0; translate: 0 0; width: max(100cqw, 196cqh); }
+.phero .phero__inner { position: relative; display: flex; align-items: center; min-height: 500px; padding-top: 64px; padding-bottom: 72px; }
+.phero__copy { max-width: 620px; }
+.phero--plain .phero__copy { max-width: 860px; }
+.phero.phero--plain .phero__inner { min-height: 0; }
+.phero h1 { font-size: clamp(33px, 4.1vw, 56px); }
+.phero__sub { margin-top: 20px; font-size: 20px; color: var(--text-muted); max-width: 540px; text-wrap: pretty; }
+.phero .btn-row { margin-top: 32px; }
+.phero__note { margin-top: 20px; font-size: 16px; color: var(--text-muted); }
+.crumbs { margin-bottom: 22px; font-size: 16px; color: var(--text-muted); }
+.crumbs a:hover { text-decoration: underline; }
+
+/* Questions */
+.faq { display: grid; grid-template-columns: 0.8fr 1.4fr; gap: 64px; align-items: start; }
+.faq details { border-bottom: 1px solid var(--border); }
+.faq details:first-child { border-top: 1px solid var(--border); }
+.faq summary { display: flex; justify-content: space-between; gap: 20px; align-items: center; padding: 20px 0; font-size: 19px; font-weight: 650; cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary svg { transition: rotate 0.25s; }
+.faq details[open] summary svg { rotate: 180deg; }
+.faq details p { padding: 0 44px 24px 0; color: var(--text-muted); }
+
+/* Scroll-in for blocks. CSS only: browsers without scroll timelines simply show the content. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .section-head, .card, .why__card, .ind-photo, .ind-list li, .sol-feat-card, .platform > * {
-      animation: scrollIn linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 70%;
-    }
-    .why__card:nth-child(4n+2), .card:nth-child(3n+2) { animation-range: entry 8% entry 85%; }
-    .why__card:nth-child(4n+3), .card:nth-child(3n) { animation-range: entry 16% entry 100%; }
-    .why__card:nth-child(4n) { animation-range: entry 24% entry 115%; }
+    .section-head, .enter { animation: scrollIn linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
   }
 }
-@keyframes scrollIn { from { opacity: 0; translate: 0 44px; } }
+@keyframes scrollIn { from { opacity: 0; translate: 0 36px; } }
 
-@media (max-width: 768px) {
-  .section { padding: 64px 0; }
+@media (max-width: 1024px) {
+  .phero__scene { position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: 440px; }
+  .phero__scene::after { background: linear-gradient(0deg, #14222E, transparent 30%); }
+  .phero .phero__inner { display: block; min-height: 0; padding-top: 20px; padding-bottom: 56px; }
+  .phero.phero--plain .phero__inner { padding-top: 56px; }
+  .faq { grid-template-columns: 1fr; gap: 36px; }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
+@media (max-width: 760px) {
+  body { font-size: 16.5px; }
+  .container { padding: 0 20px; }
+  .section { padding: 68px 0; }
+  .section-head { margin-bottom: 32px; }
+  .section-sub, .phero__sub { font-size: 18px; }
+  .ring path { stroke-width: 2.5px; }
+  .phero .btn, .btn-row .btn { flex: 1 1 auto; }
 }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

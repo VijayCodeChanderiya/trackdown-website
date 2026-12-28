@@ -2,22 +2,15 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import SEO from '../../components/SEO'
 import Icon from '../../components/Icon'
-import Photo from '../../components/Photo'
+import PageHero from '../../components/PageHero'
+import FAQ from '../../components/FAQ'
 import DemoForm from '../../components/DemoForm'
+import { SectionHead, Steps } from '../../components/home/Sections'
+import { Stats } from '../SolutionPage'
 import { breadcrumb, faqSchema, ORG } from '../../lib/schema'
 import { featured } from '../../data/site'
 import Art from './Arts'
 import './Featured.css'
-
-function Head({ label, title, sub }) {
-  return (
-    <div className="section-head">
-      {label && <span className="label">{label}</span>}
-      <h2 className="section-title">{title}</h2>
-      {sub && <p className="section-sub">{sub}</p>}
-    </div>
-  )
-}
 
 function Checker({ check, onSend }) {
   const [ticked, setTicked] = useState([])
@@ -35,13 +28,13 @@ function Checker({ check, onSend }) {
           </label>
         ))}
       </fieldset>
-      <div className="check__result" aria-live="polite">
-        <strong>{check.items.length - missing.length}<small> of {check.items.length} in place</small></strong>
-        <div className="check__bar"><i style={{ width: `${((check.items.length - missing.length) / check.items.length) * 100}%` }} /></div>
-        <p>{missing.length ? `${missing.length} ${missing.length === 1 ? 'gap' : 'gaps'} to close. Send us this list and we will reply with a plan and a price.` : check.done}</p>
-        <a href="#demo" className="btn btn-primary"
+      <div className="check__result on-dark" aria-live="polite">
+        <strong className="num">{check.items.length - missing.length} of {check.items.length}</strong>
+        <div className="check__bar">{check.items.map((c, i) => <i key={c[0]} className={i < check.items.length - missing.length ? 'is-on' : ''} />)}</div>
+        <p>{missing.length ? `${missing.length} ${missing.length === 1 ? 'thing is' : 'things are'} missing. Send us this list and we will reply with a plan and a price.` : check.done}</p>
+        <a href="#demo" className="btn btn-dark"
           onClick={() => onSend(missing.length ? `${check.lead}\n- ${missing.join('\n- ')}` : '')}>
-          {missing.length ? 'Get a plan for the gaps' : 'Book a demo'} <Icon name="arrow" size={16} />
+          {missing.length ? 'Send this list' : 'Get a demo'}
         </a>
       </div>
     </div>
@@ -69,56 +62,46 @@ export default function FeaturedPage({ page, Lab }) {
     <>
       <SEO {...page.seo} path={info.path} image={page.ogImage}
         schemas={[service, faqSchema(page.faqs), breadcrumb(['Solutions', '/solutions'], [info.name, info.path])]} />
-      <main className={`feat feat--${page.theme}`}>
-        <section className="feat-hero on-dark">
-          <Photo name={page.photo} alt={info.alt} eager className="feat-hero__photo" />
-          <div className="container">
-            <div className="feat-hero__copy">
-              <nav className="feat-hero__crumbs" aria-label="Breadcrumb"><Link to="/solutions">Solutions</Link> <span>/</span> {info.name}</nav>
-              <h1>{page.h1}</h1>
-              <p>{page.sub}</p>
-              <div className="btn-row">
-                <a href="#demo" className="btn btn-primary btn-lg">Book a Free Demo</a>
-                <a href="#check" className="btn btn-ghost">{page.check.title}</a>
-              </div>
-              <p className="feat-hero__for">{page.badge}</p>
-            </div>
-          </div>
-        </section>
-
-        <section className="feat-stats">
-          <ul className="container">{page.stats.map(([v, l]) => <li key={l}><strong>{v}</strong><span>{l}</span></li>)}</ul>
-        </section>
+      <main>
+        <PageHero photo={page.photo} alt={info.alt} title={page.h1} sub={page.sub} crumbs={[['Solutions', '/solutions'], [info.name]]} note={page.badge}>
+          <a href="#demo" className="btn btn-primary">Get a demo</a>
+          <a href="#check" className="btn btn-outline">{page.check.title}</a>
+        </PageHero>
+        <Stats items={page.stats} />
 
         <section className="section">
-          <div className="container feat-law">
+          <div className="container law">
             <div>
-              <span className="label">{page.law.label}</span>
-              <h2 className="section-title">{page.law.title}</h2>
+              <h2 className="title">{page.law.title}</h2>
               <p className="section-sub">{page.law.intro}</p>
-              <p className="feat-law__note">{page.law.note}</p>
-              <ul className="feat-law__sources">
-                {page.law.sources.map(s => <li key={s.href}><a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a></li>)}
+              <p className="law__note">{page.law.note}</p>
+              <ul className="law__sources">
+                {page.law.sources.map(s => <li key={s.href}><a className="link" href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a></li>)}
               </ul>
             </div>
-            <ol className="feat-law__items">
-              {page.law.items.map(i => <li key={i.title}><small>{i.tag}</small><h3>{i.title}</h3><p>{i.text}</p></li>)}
-            </ol>
+            <dl>
+              {page.law.items.map(i => <div key={i.title}><dt>{i.title}<small>{i.tag}</small></dt><dd>{i.text}</dd></div>)}
+            </dl>
           </div>
         </section>
 
-        <Lab />
+        <section className="section section--alt" id="try">
+          <div className="container">
+            <SectionHead title="Cause a problem. See who hears about it." sub="Try it with sample data." />
+            <Lab />
+          </div>
+        </section>
 
         <section className="section">
           <div className="container">
-            <Head title={page.roles.title} sub={page.roles.sub} />
-            <div className="feat-roles">
+            <SectionHead title={page.roles.title} sub={page.roles.sub} />
+            <div className="roles">
               {page.roles.items.map(r => (
                 <article key={r.name}>
-                  <span className="feat-icon"><Icon name={r.icon} size={24} /></span>
+                  <Icon name={r.icon} size={36} />
                   <h3>{r.name}</h3>
                   <p>{r.text}</p>
-                  <ul>{r.points.map(p => <li key={p}><Icon name="check" size={15} /> {p}</li>)}</ul>
+                  <ul className="ticks">{r.points.map(p => <li key={p}><Icon name="check" size={18} /> {p}</li>)}</ul>
                 </article>
               ))}
             </div>
@@ -126,14 +109,13 @@ export default function FeaturedPage({ page, Lab }) {
         </section>
 
         <section className="section section--alt">
-          <div className="container feat-blocks">
+          <div className="container blocks">
             {page.blocks.map(b => (
-              <div key={b.title} className="feat-block">
+              <div key={b.title} className="block">
                 <div>
-                  <small className="feat-kicker">{b.label}</small>
                   <h2>{b.title}</h2>
                   <p>{b.text}</p>
-                  <ul>{b.points.map(p => <li key={p}><Icon name="check" size={16} /> {p}</li>)}</ul>
+                  <ul className="ticks">{b.points.map(p => <li key={p}><Icon name="check" size={18} /> {p}</li>)}</ul>
                 </div>
                 <Art name={b.art} />
               </div>
@@ -143,61 +125,50 @@ export default function FeaturedPage({ page, Lab }) {
 
         <section className="section">
           <div className="container">
-            <Head title="Add What You Need" sub="Some of these depend on the vehicle and the device. We confirm each one in your quote." />
-            <ul className="feat-mods">
-              {page.modules.map(([icon, t, d]) => (
-                <li key={t}><Icon name={icon} size={24} /><div><h3>{t}</h3><p>{d}</p></div></li>
-              ))}
+            <SectionHead title="Add what you need" sub="Some of these depend on the vehicle and the device. We confirm each one in your quote." />
+            <ul className="mods">
+              {page.modules.map(([icon, t, d]) => <li key={t}><Icon name={icon} size={30} /><div><h3>{t}</h3><p>{d}</p></div></li>)}
             </ul>
           </div>
         </section>
 
         <section className="section section--alt" id="check">
           <div className="container">
-            <Head label="Free check" title={page.check.title} sub={page.check.sub} />
+            <SectionHead title={page.check.title} sub={page.check.sub} />
             <Checker check={page.check} onSend={setMessage} />
           </div>
         </section>
 
         <section className="section">
           <div className="container">
-            <Head title="How We Start" />
-            <ol className="feat-steps">
-              {page.steps.map(([t, d], i) => <li key={t}><span>{i + 1}</span><h3>{t}</h3><p>{d}</p></li>)}
-            </ol>
-            <h2 className="feat-aud__title">{page.audience.title}</h2>
-            <ul className="feat-aud">
-              {page.audience.items.map(([icon, t, d]) => <li key={t}><Icon name={icon} size={22} /><div><b>{t}</b><span>{d}</span></div></li>)}
-            </ul>
+            <SectionHead title="How we start" />
+            <Steps items={page.steps} />
           </div>
         </section>
 
-        <section className="feat-band on-dark">
-          <div className="container">
-            <div><h2>{page.tender.title}</h2><p>{page.tender.text}</p></div>
-            <a href="#demo" className="btn btn-primary btn-lg" onClick={() => setMessage(page.tender.message)}>{page.tender.cta}</a>
-          </div>
-        </section>
-
-        <section className="section" id="faq">
-          <div className="container feat-faq">
+        <section className="section on-dark">
+          <div className="container aud">
             <div>
-              <h2 className="section-title">Questions People Ask</h2>
-              <p className="section-sub"><Link to={page.blog.to}>{page.blog.label}</Link></p>
-              <p className="section-sub"><Link to={other.path}>Also see: {other.name}</Link></p>
+              <h2 className="title">{page.audience.title}</h2>
+              <ul className="spec__uses">
+                {page.audience.items.map(([icon, t, d]) => <li key={t}><Icon name={icon} size={28} /><div><h3>{t}</h3><p>{d}</p></div></li>)}
+              </ul>
             </div>
-            <div>
-              {page.faqs.map((f, i) => (
-                <details key={f.q} open={i === 0}><summary>{f.q}<Icon name="down" size={18} /></summary><p>{f.a}</p></details>
-              ))}
+            <div className="aud__box">
+              <h2>{page.tender.title}</h2>
+              <p>{page.tender.text}</p>
+              <a href="#demo" className="btn btn-dark" onClick={() => setMessage(page.tender.message)}>{page.tender.cta}</a>
             </div>
           </div>
         </section>
 
-        <div id="demo">
-          <DemoForm key={message} service={info.name} message={message} title={page.form.title} sub={page.form.sub}
-            orgLabel={page.form.org} vehiclesLabel={page.form.vehicles} />
-        </div>
+        <FAQ faqs={page.faqs}>
+          <p className="section-sub"><Link className="link" to={page.blog.to}>{page.blog.label}</Link></p>
+          <p className="section-sub"><Link className="link" to={other.path}>Also see: {other.name}</Link></p>
+        </FAQ>
+
+        <DemoForm key={message} service={info.name} message={message} title={page.form.title} sub={page.form.sub}
+          orgLabel={page.form.org} vehiclesLabel={page.form.vehicles} />
       </main>
     </>
   )

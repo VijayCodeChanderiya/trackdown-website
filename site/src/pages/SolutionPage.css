@@ -1,0 +1,31 @@
+.stats { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 32px; padding-block: 56px 0; }
+.stats li { color: var(--diesel); font-size: 17.5px; max-width: 250px; }
+.stats strong { display: block; font-size: 33px; line-height: 1.2; color: var(--night); }
+
+/* Tables use the condensed width, as the guide asks */
+.sheet table { width: 100%; border-collapse: collapse; font-stretch: 88%; font-size: 18px; font-variant-numeric: tabular-nums; }
+.sheet th, .sheet td { padding: 14px 20px 14px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); font-weight: 400; }
+.sheet tbody th { color: var(--text-muted); width: 42%; }
+.sheet td, .sheet thead th { font-weight: 600; }
+.sheet--wide { overflow-x: auto; }
+.sheet--wide table { min-width: 560px; }
+.sheet--wide tbody th { width: 26%; }
+.sheet--wide thead th { font-size: 20px; }
+
+.spec { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+.spec .sheet { padding: 32px 36px; background: var(--night-2); border-radius: var(--r-lg); }
+.spec .sheet h2 { font-size: 22px; margin-bottom: 10px; }
+.spec .sheet tr:last-child > * { border: 0; }
+.spec__uses { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 30px 32px; margin-top: 40px; }
+.spec__uses li { display: flex; gap: 14px; }
+.spec__uses h3 { font-size: 18.5px; }
+.spec__uses p { color: var(--text-muted); }
+
+@media (max-width: 1024px) { .spec { grid-template-columns: 1fr; gap: 48px; } }
+@media (max-width: 760px) {
+  .stats { grid-template-columns: 1fr 1fr; gap: 24px 20px; padding-top: 44px; }
+  .stats strong { font-size: 25px; }
+  .stats li { font-size: 16px; }
+  .spec .sheet { padding: 24px 20px; }
+}
+@media (max-width: 480px) { .spec__uses { grid-template-columns: 1fr; gap: 22px; } }

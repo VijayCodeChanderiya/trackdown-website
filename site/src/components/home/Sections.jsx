@@ -1,35 +1,26 @@
 import { Link } from 'react-router-dom'
 import Icon from '../Icon'
-import HeroDashboard from '../HeroDashboard'
-import '../../pages/featured/Featured.css'
+import FleetScreen, { StatusLegend } from '../FleetScreen'
 import Photo from '../Photo'
-import { featured, solutions, extraModules, platformCapability, industries } from '../../data/site'
+import { featured, solutions, extraModules, industries } from '../../data/site'
+import './Home.css'
 
-export function SectionHead({ label, title, sub }) {
+export function SectionHead({ title, sub }) {
   return (
     <div className="section-head">
-      <span className="label">{label}</span>
-      <h2 className="section-title">{title}</h2>
+      <h2 className="title">{title}</h2>
       {sub && <p className="section-sub">{sub}</p>}
     </div>
   )
 }
 
-const numbers = [
-  ['7', 'Tracking solutions'],
-  ['10s', 'Update interval while moving'],
-  ['90 days', 'Route history'],
-  ['3–5 m', 'GPS accuracy, open sky'],
-]
-
-export function NumbersStrip() {
+export function Platform() {
   return (
-    <section className="numbers">
+    <section className="section section--alt" id="screen">
       <div className="container">
-        <p className="numbers__title">What you get with Trackdown</p>
-        <ul className="numbers__list">
-          {numbers.map(([v, l]) => <li key={l}><strong>{v}</strong><span>{l}</span></li>)}
-        </ul>
+        <SectionHead title="One screen, and you know" sub="Open the map on a phone or a computer. Four signs tell your team what each vehicle is doing." />
+        <FleetScreen />
+        <StatusLegend />
       </div>
     </section>
   )
@@ -39,19 +30,17 @@ export function Spotlight() {
   return (
     <section className="section" id="featured">
       <div className="container">
-        <div className="section-head">
-          <h2 className="section-title">Complete Systems for Cities and Schools</h2>
-          <p className="section-sub">Tracking, apps and reports built around one job.</p>
-        </div>
+        <SectionHead title="Made for cities and schools" sub="Two complete systems: the devices, the apps for your people and the reports you have to show." />
         <div className="spot">
           {featured.map(f => (
-            <article key={f.key} className={`spot__card spot__card--${f.theme}`}>
-              <Photo name={f.photo} alt={f.alt} sizes="(max-width: 760px) 100vw, 640px" />
-              <small>{f.tag}</small>
-              <h3>{f.name}</h3>
-              <p>{f.desc}</p>
-              <ul>{f.points.map(p => <li key={p}><Icon name="check" size={15} /> {p}</li>)}</ul>
-              <Link to={f.path} className="spot__go">{f.cta} <Icon name="arrow" size={16} /></Link>
+            <article key={f.key} className="spot__card on-dark">
+              <Photo name={f.photo} alt={f.alt} sizes="(max-width: 760px) 100vw, 600px" />
+              <div>
+                <h3>{f.name}</h3>
+                <p>{f.desc}</p>
+                <ul className="ticks">{f.points.map(p => <li key={p}><Icon name="check" size={18} /> {p}</li>)}</ul>
+                <Link to={f.path} className="spot__go">{f.cta} <Icon name="arrow" size={18} /></Link>
+              </div>
             </article>
           ))}
         </div>
@@ -64,27 +53,12 @@ export function Modules() {
   return (
     <section className="section">
       <div className="container">
-        <SectionHead label="More From the Platform" title="Add These When You Need Them"
-          sub="Availability depends on the vehicle and the device. We confirm it before you order." />
+        <SectionHead title="Add these when you need them" sub="Some depend on the vehicle and the device. We check yours before you order." />
         <ul className="mods">
-          {extraModules.map(([icon, t, d]) => <li key={t}><Icon name={icon} size={22} /><div><h3>{t}</h3><p>{d}</p></div></li>)}
+          {extraModules.map(([icon, t, d]) => <li key={t}><Icon name={icon} size={30} /><div><h3>{t}</h3><p>{d}</p></div></li>)}
         </ul>
       </div>
     </section>
-  )
-}
-
-const BARS = [38, 56, 44, 72, 60, 88, 66]
-
-function ReportArt() {
-  return (
-    <svg viewBox="0 0 320 180" className="report-art" aria-hidden="true">
-      <rect width="320" height="180" fill="#0B1430" />
-      {BARS.map((h, i) => (
-        <rect key={i} x={40 + i * 36} y={140 - h} width="20" height={h} rx="4" fill={i === 5 ? '#E5232F' : '#3B82F6'} />
-      ))}
-      <path d="M50 92 L86 74 L122 84 L158 52 L194 66 L230 34 L266 58" fill="none" stroke="#fff" strokeWidth="2.5" strokeLinejoin="round" pathLength="1" />
-    </svg>
   )
 }
 
@@ -92,26 +66,14 @@ export function Capabilities() {
   return (
     <section className="section section--alt" id="features">
       <div className="container">
-        <SectionHead label="Core Capabilities" title="Fleet Tracking & Monitoring Solutions"
-          sub="Start with live tracking and add fuel, temperature, reefer or engine monitoring as your fleet needs it." />
-        <div className="grid grid--3">
-          {[...solutions, platformCapability].map(c => (
-            <article key={c.key} className="card cap">
-              <div className="cap__media">
-                {c.photo
-                  ? <Photo name={c.photo} alt={c.alt} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px" />
-                  : <ReportArt />}
-                <span className="card__icon"><Icon name={c.icon} /></span>
-              </div>
-              <h3>{c.name}</h3>
+        <SectionHead title="What do you want to know?" sub="Start with where the vehicle is. Add diesel, temperature or engine data later, on the same screen." />
+        <div className="caps">
+          {solutions.map(c => (
+            <article key={c.key} className="cap enter">
+              <Photo name={c.photo} alt={c.alt} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 600px" />
+              <h3><Icon name={c.icon} size={28} /><Link to={c.path}>{c.name}</Link></h3>
               <p>{c.desc}</p>
-              <ul className="cap__points">
-                {c.points.map(p => <li key={p}><Icon name="check" size={14} /> {p}</li>)}
-              </ul>
-              <div className="cap__foot">
-                <span className="cap__chip">{c.chip}</span>
-                <Link to={c.path}>Explore <Icon name="arrow" size={14} /></Link>
-              </div>
+              <p className="cap__price">From {c.price} a month per vehicle</p>
             </article>
           ))}
         </div>
@@ -121,25 +83,22 @@ export function Capabilities() {
 }
 
 export function Industries() {
+  const name = i => (i.to ? <Link to={i.to}>{i.name}</Link> : i.name)
   return (
     <section className="section">
       <div className="container">
-        <SectionHead label="Industry Verticals" title="Built for the Way Your Fleet Works"
-          sub="The same platform, set up around the alerts and reports your line of business needs." />
+        <SectionHead title="Every fleet watches something different" sub="We set up the alerts and reports for the work your vehicles do." />
         <div className="ind-photos">
           {industries.filter(i => i.photo).map(i => (
-            <article key={i.name} className="ind-photo">
+            <article key={i.name} className="ind-photo enter">
               <Photo name={i.photo} alt={i.alt} sizes="(max-width: 640px) 100vw, 640px" />
-              <div><h3>{i.to ? <Link to={i.to}>{i.name}</Link> : i.name}</h3><p>{i.desc}</p></div>
+              <div><h3>{name(i)}</h3><p>{i.desc}</p></div>
             </article>
           ))}
         </div>
-        <ul className="ind-list">
+        <ul className="mods">
           {industries.filter(i => !i.photo).map(i => (
-            <li key={i.name}>
-              <Icon name={i.icon} size={24} />
-              <div><h3>{i.to ? <Link to={i.to}>{i.name}</Link> : i.name}</h3><p>{i.desc}</p></div>
-            </li>
+            <li key={i.name}><Icon name={i.icon} size={30} /><div><h3>{name(i)}</h3><p>{i.desc}</p></div></li>
           ))}
         </ul>
       </div>
@@ -148,133 +107,73 @@ export function Industries() {
 }
 
 const reasons = [
-  ['wrench', 'Doorstep Installation', 'Technicians fit the device where your vehicles are, at no installation charge.'],
-  ['unlock', 'No Lock-In Contracts', 'Month-to-month plans. Upgrade, downgrade or cancel when you need to.'],
-  ['signal', 'Multi-Network SIM', 'Connects across major Indian networks and syncs stored data after dead zones.'],
-  ['bell', 'Alerts That Reach You', 'Overspeed, geofence, ignition, idle and tamper alerts by SMS and app.'],
-  ['phone', 'Web & Mobile Apps', 'The same live view in a browser, on Android and on iPhone.'],
-  ['chat', 'English & Hindi Support', 'Talk to the team by phone or WhatsApp in the language you work in.'],
-  ['home', 'Based in Indore', 'A local team for businesses in Madhya Pradesh and across India.'],
-  ['rupee', 'Per-Vehicle Pricing', 'You pay for the vehicles you track, at a published monthly rate.'],
+  ['wrench', 'We come to your yard', 'Our technician fits the device where your vehicles stand. It takes about an hour.'],
+  ['phone', 'We pick up the phone', 'Call or message us in Hindi or English. The office is in Vijay Nagar, Indore.'],
+  ['signal', 'It works past the last tower', 'The SIM picks the strongest network. With no network, the device saves the trip and sends it later.'],
+  ['bell', 'You hear about it early', 'Speeding, a long halt, diesel gone, a tampered device: the message reaches your phone.'],
+  ['lock', 'No long contract', 'Pay by the month. Add vehicles, remove vehicles or stop.'],
+  ['rupee', 'One price for each vehicle', 'You see the monthly rate before we fit anything.'],
 ]
 
 export function WhyUs() {
   return (
-    <section className="section why on-dark">
+    <section className="section on-dark">
       <div className="container">
-        <SectionHead label="Why Trackdown" title="Simple to Start. Easy to Reach."
-          sub="Eight things you can expect from us on every installation." />
-        <div className="grid grid--4">
-          {reasons.map(([icon, title, desc]) => (
-            <article key={title} className="why__card">
-              <span className="why__icon"><Icon name={icon} /></span>
-              <h3>{title}</h3>
-              <p>{desc}</p>
-            </article>
-          ))}
-        </div>
+        <SectionHead title="We talk like a good mechanic" sub="What happened, where, and what to do next. No big words." />
+        <ul className="mods why">
+          {reasons.map(([icon, t, d]) => <li key={t}><Icon name={icon} size={32} /><div><h3>{t}</h3><p>{d}</p></div></li>)}
+        </ul>
       </div>
     </section>
   )
 }
 
 const phases = [
-  ['Free Demo & Fleet Review', 'We look at your vehicles, routes and problems, and show the product on a live screen.'],
-  ['Plan & Quotation', 'We agree the devices, sensors, alerts and price for your fleet before any work starts.'],
-  ['Installation & Setup', 'Technicians fit the devices and configure your geofences, speed limits and users.'],
-  ['Go Live & Support', 'Your team gets a walkthrough, and we stay reachable for changes and questions.'],
+  ['Tell us about your vehicles', 'How many, what kind, and what is going wrong. We show you the live screen.'],
+  ['Get the price in writing', 'Devices, sensors and monthly rate for each vehicle, before any work starts.'],
+  ['We fit them at your yard', 'About an hour for each vehicle. We set your places, speed limits and users.'],
+  ['See them on the map', 'We sit with your team once, and stay a phone call away after that.'],
 ]
 
 export function Process() {
   return (
     <section className="section" id="how-it-works">
       <div className="container">
-        <SectionHead label="How It Works" title="Four Steps From Enquiry to Live Map" />
-        <ol className="grid grid--4 steps">
-          {phases.map(([title, desc], i) => (
-            <li key={title} className="card step">
-              <span className="step__num">{String(i + 1).padStart(2, '0')}</span>
-              <small>Step {i + 1}</small>
-              <h3>{title}</h3>
-              <p>{desc}</p>
-            </li>
-          ))}
-        </ol>
+        <SectionHead title="From first call to live map" />
+        <Steps items={phases} />
       </div>
     </section>
   )
 }
 
+/** Steps on a road that ends at the live dot. */
+export function Steps({ items }) {
+  return (
+    <ol className="steps" style={{ '--n': items.length }}>
+      {items.map(([t, d]) => <li key={t}><h3>{t}</h3><p>{d}</p></li>)}
+    </ol>
+  )
+}
+
 const tracked = {
-  Location: ['Live position', 'Speed & heading', 'Route replay', 'Geofences'],
-  Engine: ['Ignition on/off', 'Idle time', 'RPM & fault codes', 'Driver behaviour'],
-  Fuel: ['Tank level', 'Refills', 'Siphoning alerts', 'Dual tanks'],
-  Temperature: ['Cargo probes', 'AC / reefer status', 'Breach alerts', 'Trip reports'],
-  Alerts: ['SMS', 'App push', 'Tamper', 'Overspeed'],
+  Place: ['Live position', 'Speed and direction', 'Route history', 'Entry and exit'],
+  Engine: ['On and off', 'Idle time', 'RPM and fault codes', 'Driving style'],
+  Diesel: ['Litres in the tank', 'Refills', 'Sudden drops', 'Two tanks'],
+  Temperature: ['Cargo sensors', 'AC and reefer status', 'Limit alerts', 'Trip reports'],
+  Alerts: ['SMS', 'App message', 'Device tampering', 'Overspeed'],
 }
 
 export function Tracked() {
   return (
     <section className="section section--alt">
       <div className="container">
-        <SectionHead label="What We Monitor" title="The Data Behind Every Trip" />
-        <div className="grid grid--5">
+        <SectionHead title="What the device tells us" />
+        <div className="tracked">
           {Object.entries(tracked).map(([group, items]) => (
-            <div key={group} className="card tracked">
-              <h3>{group}</h3>
-              <ul>{items.map(i => <li key={i}>{i}</li>)}</ul>
-            </div>
+            <div key={group}><h3>{group}</h3><ul>{items.map(i => <li key={i}>{i}</li>)}</ul></div>
           ))}
         </div>
-      </div>
-    </section>
-  )
-}
-
-const platformPoints = [
-  'Live vehicle tracking', 'Fuel level and theft alerts', 'Driver behaviour reports', 'Geofences and route history',
-  'Temperature monitoring', 'AC and reefer status', 'Android and iOS apps', 'API access on Business plans',
-]
-
-export function Platform() {
-  return (
-    <section className="section">
-      <div className="container platform">
-        <div>
-          <span className="label">The Trackdown Platform</span>
-          <h2 className="section-title">One Dashboard for the Whole Fleet</h2>
-          <p className="section-sub">Every device and sensor reports into the same screen, so your operations team checks one place.</p>
-          <ul className="platform__points">
-            {platformPoints.map(p => <li key={p}><Icon name="check" size={15} /> {p}</li>)}
-          </ul>
-          <div className="platform__actions">
-            <Link to="/solutions" className="btn btn-blue">Explore Solutions</Link>
-            <Link to="/contact" className="btn btn-outline">Request a Demo</Link>
-          </div>
-        </div>
-        <figure className="platform__screen">
-          <HeroDashboard />
-          <figcaption>Illustrative dashboard with sample data.</figcaption>
-        </figure>
-      </div>
-    </section>
-  )
-}
-
-const hardware = [
-  'Hardwired GPS tracker', 'Plug-and-play OBD-II tracker', 'Capacitive fuel sensor', 'BLE fuel sensor',
-  'Temperature probes', 'AC / reefer status sensor',
-]
-
-export function Hardware() {
-  return (
-    <section className="section section--alt">
-      <div className="container">
-        <SectionHead label="Hardware" title="Devices and Sensors We Fit"
-          sub="Choose the hardware that matches the vehicle and the problem you want to solve." />
-        <ul className="chips">
-          {hardware.map(h => <li key={h}><Icon name="check" size={15} /> {h}</li>)}
-        </ul>
+        <p className="tracked__hw"><b>What we fit:</b> wired GPS tracker, plug-in OBD tracker, wired or wireless fuel sensor, temperature sensors, AC and reefer sensor.</p>
       </div>
     </section>
   )

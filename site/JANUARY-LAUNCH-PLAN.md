@@ -1,6 +1,6 @@
 # Trackdown: January 2027 launch plan
 
-Taiyar kiya: 25 December 2026. Website ka kaam ho chuka hai. Yeh plan batata hai ki live kaise jaana hai aur leads kaise laani hain.
+Taiyar kiya: 25 December 2026. Naya brand lagaya: 28 December 2026. Website ka kaam ho chuka hai. Yeh plan batata hai ki live kaise jaana hai aur leads kaise laani hain.
 
 ## Mere 5 faisle
 
@@ -15,7 +15,8 @@ Taiyar kiya: 25 December 2026. Website ka kaam ho chuka hai. Yeh plan batata hai
 | Kaam | Kaun | Kab tak |
 |---|---|---|
 | Hostinger mein dekhna ki plan chalu hai aur domain juda hai (25 Dec ko site band thi) | Aap | 28 Dec |
-| Faisla: nayi site live hogi, ya repo wali Next.js site | Aap | 30 Dec |
+| Faisla: **nayi site live hogi** (repo wali Next.js site ki jagah) | Aap | Ho gaya, 25 Dec |
+| Claude mein Hostinger connector jodna | Aap | 28 Dec |
 | Neeche di hui baatein confirm karna | Aap | 3 Jan |
 | `website@trackdown.in` mailbox banana (lead ka email isi se jaayega) | Aap | 3 Jan |
 | Purani site aur database ka backup, phir nayi site upload | Claude, aapki haan ke baad | 5 Jan |
@@ -25,11 +26,15 @@ Taiyar kiya: 25 December 2026. Website ka kaam ho chuka hai. Yeh plan batata hai
 ### Aapse confirm karna hai
 
 - Prices: ₹799, ₹999, ₹1,299, ₹1,499 aur ₹1,699 per vehicle per month
-- Free installation, month-to-month plan, 24/7 priority support
-- 30 minute mein installation, 10 second update, 90 din ki history
+- Free installation aur month-to-month plan
+- Ek gaadi mein lagbhag 1 ghante ki fitting, 10 second update, 90 din ki history
+- Sensor ke numbers: fuel 1% (wired) aur 2% (wireless), temperature 0.5 degree
+- Sales number 70243 41357 par WhatsApp hai ya nahi (abhi site ka WhatsApp 79990 20688 par jaata hai)
+- AIS-140 certificate, agar hai. Tab tak site par approval ka daava nahi hai
+- Software ka login link, tabhi menu mein "Log in" aayega
 - Smart Waste aur School Bus ke kaunse features aap aaj de sakte hain
 - Software company se agreement: apne brand naam se bechne ki permission
-- GST number, company ka legal naam, logo, asli product photos, 2 ya 3 grahakon ke review
+- GST number, company ka legal naam, logo ki original files, asli gaadi aur product photos, 2 ya 3 grahakon ke review
 
 ## Lead ka system
 
@@ -56,9 +61,9 @@ Pehla message (WhatsApp):
 
 ## Upload kaise hoga
 
-1. `npm run build` chalayein. Sab kuch `dist` folder mein banta hai.
+1. `trackdown-upload.zip` taiyar hai. Code badle to `npm run build` chalakar `dist` se nayi zip banayein.
 2. Server par purani site ka backup lein. Repo wali Next.js site bhi usi `public_html` mein chalti hai, isliye dono ek saath nahi chal sakti.
-3. `dist` ke andar ki saari files `public_html` mein daalein, `.htaccess` ke saath.
+3. Zip ko `public_html` mein kholein, `.htaccess` ke saath. Purani `.htaccess` hatani hogi, warna Next.js site hi chalti rahegi.
 4. PHP 7.4 ya usse naya chalu hona chahiye.
 5. Ek test lead bhejein aur dekhein ki CSV aur email dono mein aayi.
 

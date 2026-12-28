@@ -1,6 +1,5 @@
 import { useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import Icon from './Icon'
 import { contact, featured, solutions } from '../data/site'
 import { getSource, track } from '../lib/track'
 import './DemoForm.css'
@@ -8,9 +7,9 @@ import './DemoForm.css'
 const LABELS = { name: 'Name', company: 'Company', phone: 'Phone', city: 'City', service: 'Solution', vehicles: 'Vehicles', message: 'Message' }
 
 export default function DemoForm({
-  service = '', message = '', title = 'Request a Free Demo',
-  sub = 'Share your vehicle count and what you want to control. We will arrange a free demo.',
-  orgLabel = 'Company', vehiclesLabel = 'Number of vehicles',
+  service = '', message = '', title = 'Get a demo',
+  sub = 'Tell us how many vehicles you have and what is going wrong. We will call you and show you the live screen. It is free.',
+  orgLabel = 'Company', vehiclesLabel = 'How many vehicles?',
 }) {
   const [form, setForm] = useState({ name: '', company: '', phone: '', city: '', service, vehicles: '', message, website: '' })
   const [state, setState] = useState('idle')
@@ -49,66 +48,66 @@ export default function DemoForm({
     }
   }
 
-  const field = (name, label, props = {}) => (
+  const field = (name, label, { optional, ...props } = {}) => (
     <label className="demo__field">
-      <span>{label}</span>
+      <span>{label}{optional && <small> (optional)</small>}</span>
       <input name={name} value={form[name]} onChange={change} maxLength={120} {...props} />
     </label>
   )
 
   return (
-    <section className="section section--alt demo">
+    <section className="section section--alt demo" id="demo">
       <div className="container demo__inner">
         <div>
-          <span className="label">Talk to Us</span>
-          <h2 className="section-title">{title}</h2>
+          <h2 className="title">{title}</h2>
           <p className="section-sub">{sub}</p>
-          <ul className="demo__info">
-            <li><Icon name="call" /> <a href={contact.tel}>{contact.phone}</a></li>
-            <li><Icon name="chat" /> <a href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a></li>
-            <li><Icon name="mail" /> <a href={`mailto:${contact.email}`}>{contact.email}</a></li>
-            <li><Icon name="pin" /> <span>{contact.address}</span></li>
-          </ul>
+          <dl className="demo__info">
+            <dt>Sales</dt><dd><a href={contact.sales.tel}>{contact.sales.phone}</a></dd>
+            <dt>Support</dt><dd><a href={contact.support.tel}>{contact.support.phone}</a></dd>
+            <dt>WhatsApp</dt><dd><a href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noopener noreferrer">Send a message</a></dd>
+            <dt>Email</dt><dd><a href={`mailto:${contact.email}`}>{contact.email}</a></dd>
+            <dt>Office</dt><dd>{contact.address}</dd>
+          </dl>
         </div>
 
         <div className="demo__card">
           {state === 'failed' ? (
             <div className="demo__success" role="alert">
-              <h3>We could not save your details</h3>
-              <p>Please send them on WhatsApp or by email. Everything you typed is already filled in.</p>
-              <a className="btn btn-blue" href={whatsapp} target="_blank" rel="noopener noreferrer">Send on WhatsApp</a>
+              <h3>Your details did not reach us</h3>
+              <p>Send them on WhatsApp or by email. Everything you typed is already filled in.</p>
+              <a className="btn btn-dark" href={whatsapp} target="_blank" rel="noopener noreferrer">Send on WhatsApp</a>
               <a className="btn btn-outline" href={email}>Send by email</a>
-              <button type="button" className="demo__again" onClick={() => setState('idle')}>Go back to the form</button>
+              <button type="button" className="link" onClick={() => setState('idle')}>Go back to the form</button>
             </div>
           ) : (
             <form className="demo__form" onSubmit={submit}>
               <div className="demo__row">
-                {field('name', 'Your name *', { required: true, autoComplete: 'name' })}
-                {field('phone', 'Mobile number *', { required: true, type: 'tel', inputMode: 'tel', autoComplete: 'tel', pattern: '[0-9+\\(\\)\\s\\-]{10,18}', title: 'Enter a 10-digit mobile number' })}
+                {field('name', 'Your name', { required: true, autoComplete: 'name' })}
+                {field('phone', 'Mobile number', { required: true, type: 'tel', inputMode: 'tel', autoComplete: 'tel', pattern: '[0-9+\\(\\)\\s\\-]{10,18}', title: 'Enter a 10-digit mobile number' })}
               </div>
               <div className="demo__row">
-                {field('company', orgLabel, { autoComplete: 'organization' })}
-                {field('city', 'City', { autoComplete: 'address-level2' })}
+                {field('company', orgLabel, { autoComplete: 'organization', optional: true })}
+                {field('city', 'City', { autoComplete: 'address-level2', optional: true })}
               </div>
               <div className="demo__row">
                 <label className="demo__field">
-                  <span>Solution</span>
+                  <span>What do you need?</span>
                   <select name="service" value={form.service} onChange={change}>
                     <option value="">Not sure yet</option>
                     {[...featured, ...solutions].map(s => <option key={s.key}>{s.name}</option>)}
                   </select>
                 </label>
-                {field('vehicles', vehiclesLabel, { type: 'number', inputMode: 'numeric', min: 1, max: 99999 })}
+                {field('vehicles', vehiclesLabel, { optional: true, type: 'number', inputMode: 'numeric', min: 1, max: 99999 })}
               </div>
               <label className="demo__field">
-                <span>Anything we should know?</span>
+                <span>What is going wrong?<small> (optional)</small></span>
                 <textarea name="message" rows={form.message.includes('\n') ? 6 : 3} maxLength={1500} value={form.message} onChange={change} />
               </label>
               <label className="demo__trap" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" value={form.website} onChange={change} /></label>
               <button type="submit" className="btn btn-primary" disabled={state === 'sending'}>
-                {state === 'sending' ? 'Sending…' : 'Book my free demo'} <Icon name="arrow" size={16} />
+                {state === 'sending' ? 'Sending…' : 'Get a demo'}
               </button>
-              <p className="demo__consent">We use these details only to contact you about your enquiry. See our <Link to="/privacy">privacy policy</Link>.</p>
+              <p className="demo__consent">We use this only to talk to you about your enquiry. <Link to="/privacy">Privacy policy</Link></p>
             </form>
           )}
         </div>

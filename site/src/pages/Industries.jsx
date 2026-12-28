@@ -14,11 +14,11 @@ export default function Industries() {
         schemas={[breadcrumb(['Industries', '/industries'])]}
       />
       <main>
-        <PageHero photo="quarry" label="Industries" title="GPS Tracking for Your Industry"
-          sub="Different fleets watch for different things. Here is where Trackdown is put to work." />
+        <PageHero photo="quarry" alt="An excavator loading a tipper truck at a quarry" title="GPS tracking for the work you do"
+          sub="Trucks, buses, garbage vehicles, ambulances, site machines. Each one needs a different message." />
         <IndustryGrid />
         <Process />
-        <div id="demo"><DemoForm /></div>
+        <DemoForm />
       </main>
     </>
   )

@@ -7,10 +7,9 @@ export default function NotFound() {
     <>
       <SEO title="Page Not Found | Trackdown" description="This page does not exist." path="/404" noindex />
       <main>
-        <PageHero label="404" title="Page Not Found" sub="The page you were looking for doesn't exist." />
-        <div style={{ textAlign: 'center', padding: '56px 0' }}>
-          <Link to="/" className="btn btn-blue">Back to Home</Link>
-        </div>
+        <PageHero title="No signal on this road" sub="This page does not exist, or it has moved.">
+          <Link to="/" className="btn btn-dark">Go to the home page</Link>
+        </PageHero>
       </main>
     </>
   )

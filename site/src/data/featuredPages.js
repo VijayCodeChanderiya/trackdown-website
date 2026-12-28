@@ -5,24 +5,22 @@ const PIB = 'https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026
 
 export const wastePage = {
   key: 'smart-waste-management',
-  theme: 'waste',
   photo: 'waste',
   ogImage: 'https://trackdown.in/og-waste.jpg',
   badge: 'For municipalities and waste contractors',
-  h1: 'Smart Waste Management With GPS and Proof of Pickup',
+  h1: 'Smart waste management with GPS and proof of pickup',
   sub: 'See every garbage vehicle live, get proof that each point was collected, and know which ward was missed while there is still time to send someone back.',
   seo: {
     title: 'Smart Waste Management & Garbage Truck GPS | Trackdown',
     description: 'Track garbage vehicles live, prove every pickup by photo, QR or RFID, and see missed points by ward. For municipalities and waste contractors in India.',
   },
   stats: [
-    ['3', 'Kinds of pickup proof: photo, QR, RFID'],
-    ['4', 'Levels of access: state, city, zone, ward'],
-    ['Live', 'Missed and late point alerts'],
+    ['3 proofs', 'of pickup: photo, QR or RFID'],
+    ['4 levels', 'of access: state, city, zone, ward'],
+    ['Same day', 'news of missed and late points'],
   ],
   law: {
-    label: 'Why now',
-    title: 'Tracking Garbage Vehicles Is Now in the Rules',
+    title: 'Tracking garbage vehicles is now in the rules',
     intro: 'The Solid Waste Management Rules, 2026 came into force on 1 April 2026. Two clauses speak directly about your vehicles.',
     items: [
       { tag: 'Rule 8(h)(ix)', title: 'Cities above 50,000 people', text: 'The fleet used to collect and transport waste must be fitted with tracking devices. The rule can be extended to smaller local bodies too.' },
@@ -33,7 +31,7 @@ export const wastePage = {
     sources: [{ label: 'Solid Waste Management Rules, 2026 (Gazette, PIB)', href: PIB }],
   },
   roles: {
-    title: 'One System, Three Kinds of Users',
+    title: 'One system, three kinds of users',
     sub: 'Each person sees only what they need for their part of the job.',
     items: [
       { icon: 'chart', name: 'Control room and officers', text: 'Watch the whole city or one ward.', points: ['Live map of vehicles and points', 'Missed, late and completed rounds', 'Reports by zone, ward and contractor'] },
@@ -43,17 +41,17 @@ export const wastePage = {
   },
   blocks: [
     {
-      art: 'proof', label: 'Proof of pickup', title: 'Know It Was Collected, Not Just Visited',
+      art: 'proof', title: 'Know it was collected, not just visited',
       text: 'A vehicle passing a lane does not prove that the bin was emptied. The crew confirms each point, and the record carries the time and place.',
       points: ['Photo of the emptied bin', 'QR code or RFID tag scanned at the point', 'A round closes only when every point is covered'],
     },
     {
-      art: 'jobs', label: 'Round reports', title: 'Planned Round Against Actual Round',
+      art: 'jobs', title: 'The round you planned and the round that ran',
       text: 'The day’s summary shows what was meant to happen beside what did, so review meetings start with facts.',
       points: ['Planned and actual start time', 'Share of points and distance completed', 'Missed-point penalties set area by area'],
     },
     {
-      art: 'wards', label: 'Zones and wards', title: 'Built Around How a City Is Run',
+      art: 'wards', title: 'Built around how a city is run',
       text: 'Access follows your structure. A ward supervisor sees one ward, a zone officer sees several, and the head office sees everything.',
       points: ['State, city, zone and ward levels', 'Separate view for each contractor', 'Month-on-month comparison of missed points'],
     },
@@ -67,7 +65,7 @@ export const wastePage = {
     ['wrench', 'Service reminders', 'Plan servicing by distance, engine hours or date.'],
   ],
   audience: {
-    title: 'Who It Is For',
+    title: 'Who it is for',
     items: [
       ['gov', 'Municipal bodies', 'Nagar nigam, nagar palika and nagar parishad fleets.'],
       ['truck', 'Collection contractors', 'Show completed work with records when you raise a bill.'],
@@ -76,7 +74,7 @@ export const wastePage = {
     ],
   },
   check: {
-    title: 'Is Your Fleet Ready?',
+    title: 'Is your fleet ready?',
     sub: 'Tick what you already have. We will list the gaps.',
     items: [
       ['Every collection and transport vehicle has a working tracker', 'Rule 8(h)(ix), cities above 50,000'],
@@ -96,7 +94,7 @@ export const wastePage = {
     ['Roll out and train', 'Crews and supervisors are trained, and reports go live zone by zone.'],
   ],
   tender: {
-    title: 'Working on a Tender or a Bid?',
+    title: 'Working on a tender or a bid?',
     text: 'Send us the scope. We will mark what we can meet, what needs a partner and what we cannot do, before you commit.',
     cta: 'Send the tender scope',
     message: 'We are working on a waste vehicle tracking tender and want to check the scope with you.',
@@ -109,30 +107,28 @@ export const wastePage = {
     { q: 'Can a contractor and the municipality both use it?', a: 'Yes. The contractor can manage its own vehicles and crews, while the municipality sees the results for its wards.' },
     { q: 'What does it cost?', a: 'The price depends on the number of vehicles, collection points and the kind of proof you want. Share your ward and vehicle count and we will send a written quote.' },
   ],
-  form: { title: 'Get a Ward-Level Demo', sub: 'Tell us your city and vehicle count. We will show the system with a ward like yours.', org: 'Organisation', vehicles: 'Number of vehicles' },
+  form: { title: 'See it with your ward', sub: 'Tell us your city and vehicle count. We will show the system with a ward like yours.', org: 'Organisation', vehicles: 'How many vehicles?' },
   blog: { to: '/blog/swm-rules-2026-gps-tracking-garbage-vehicles', label: 'Read: SWM Rules 2026 and GPS on garbage vehicles' },
 }
 
 export const busPage = {
   key: 'smart-school-bus',
-  theme: 'bus',
   photo: 'boarding',
   ogImage: 'https://trackdown.in/og-boarding.jpg',
   badge: 'For schools, colleges and bus operators',
-  h1: 'School Bus Tracking With a Parent App',
+  h1: 'School bus tracking with a parent app',
   sub: 'Parents see the bus and get an alert before it arrives. The school knows who boarded, which bus is late and how it is being driven.',
   seo: {
     title: 'School Bus Tracking System With Parent App | Trackdown',
     description: 'GPS school bus tracking with a parent app, boarding attendance, SOS and route planning. For schools and bus operators in Indore and across India.',
   },
   stats: [
-    ['3', 'Apps: school, driver and parent'],
-    ['RFID', 'QR or biometric boarding records'],
-    ['SOS', 'Alert to the school and parents'],
+    ['3 apps', 'for the school, the driver and parents'],
+    ['3 ways', 'to mark who got on: card, QR, fingerprint'],
+    ['1 button', 'for SOS, to the school and parents'],
   ],
   law: {
-    label: 'Why now',
-    title: 'What Schools in Madhya Pradesh Are Asked to Do',
+    title: 'What schools in Madhya Pradesh are asked to do',
     intro: 'In December 2024 the Indore bench of the High Court set guidelines for school buses. They apply until the state changes its own rules.',
     items: [
       { tag: 'High Court, Dec 2024', title: 'GPS and CCTV on the bus', text: 'Buses need GPS and CCTV, and parents should be able to follow the bus on a mobile phone.' },
@@ -147,7 +143,7 @@ export const busPage = {
     ],
   },
   roles: {
-    title: 'Separate Apps for School, Driver and Parent',
+    title: 'Separate apps for school, driver and parent',
     sub: 'Nobody has to call the driver to ask where the bus is.',
     items: [
       { icon: 'chart', name: 'School transport desk', text: 'All buses, routes and students in one place.', points: ['Live map and route replay', 'Seats filled and free on each bus', 'Speeding and driver reports'] },
@@ -157,17 +153,17 @@ export const busPage = {
   },
   blocks: [
     {
-      art: 'parent', label: 'Parent app', title: 'Leave Home When the Bus Is Near',
+      art: 'parent', title: 'Leave home when the bus is near',
       text: 'Parents choose how early they want to know, by distance or by minutes. They also hear when their child boards and gets down.',
       points: ['Arrival time that updates on the way', 'Delay and emergency alerts', 'Request a stop change, approved by the school'],
     },
     {
-      art: 'attendance', label: 'Attendance', title: 'Know Who Is on Which Bus',
+      art: 'attendance', title: 'Know who is on which bus',
       text: 'The attendant marks each student at the door with a card, a QR code or a fingerprint. A child on the wrong bus shows up straight away.',
-      points: ['RFID card, QR code or biometric', 'Record for each student and trip', 'Parents can check past attendance'],
+      points: ['RFID card, QR code or fingerprint', 'Record for each student and trip', 'Parents can check past attendance'],
     },
     {
-      art: 'planner', label: 'Route planning', title: 'From an Excel List to Bus Routes',
+      art: 'planner', title: 'From an Excel list to bus routes',
       text: 'Upload students, buses and drivers in a spreadsheet. The planner groups nearby stops and suggests routes that fit your seats.',
       points: ['Stops grouped by area', 'Seats checked for every bus', 'Extra trips when a bus is in service'],
     },
@@ -181,7 +177,7 @@ export const busPage = {
     ['wrench', 'Papers and servicing', 'Reminders for servicing, insurance and driver licences.'],
   ],
   audience: {
-    title: 'Who It Is For',
+    title: 'Who it is for',
     items: [
       ['school', 'Schools', 'Your own buses or buses run by a contractor.'],
       ['gov', 'Colleges and coaching', 'Student transport across several campuses.'],
@@ -190,7 +186,7 @@ export const busPage = {
     ],
   },
   check: {
-    title: 'School Bus Safety Checklist',
+    title: 'School bus safety checklist',
     sub: 'Tick what every bus already has. We will list the gaps.',
     items: [
       ['Working GPS that parents can follow on a phone', 'High Court guidelines, 2024'],
@@ -210,7 +206,7 @@ export const busPage = {
     ['Add every bus', 'We train your transport desk and bring the other routes on board.'],
   ],
   tender: {
-    title: 'New Session Starting Soon?',
+    title: 'New session starting soon?',
     text: 'Share your bus count and routes now. We will plan the fitting dates around your holidays and exams.',
     cta: 'Plan my school’s setup',
     message: 'We want school bus tracking ready before the new session.',
@@ -223,6 +219,6 @@ export const busPage = {
     { q: 'Our buses belong to a contractor. Can we still use it?', a: 'Yes. The devices go on the contractor’s buses, and the school gets the view of its own routes and students.' },
     { q: 'What does school bus tracking cost?', a: 'It depends on the number of buses, whether you need cameras, and the kind of attendance you choose. Share your bus count for a written quote.' },
   ],
-  form: { title: 'Book a School Demo', sub: 'Tell us how many buses you run. We will show the school desk, driver app and parent app together.', org: 'School or company', vehicles: 'Number of buses' },
+  form: { title: 'See it for your school', sub: 'Tell us how many buses you run. We will show the school desk, driver app and parent app together.', org: 'School or company', vehicles: 'How many buses?' },
   blog: { to: '/blog/school-bus-gps-cctv-rules-madhya-pradesh', label: 'Read: School bus GPS and CCTV rules in MP' },
 }

@@ -1,20 +1,19 @@
 import { Link } from 'react-router-dom'
 import SEO from '../../components/SEO'
-import { blogPosts } from '../../data/blogPosts'
+import PageHero from '../../components/PageHero'
 import Photo from '../../components/Photo'
+import DemoForm from '../../components/DemoForm'
+import { blogPosts } from '../../data/blogPosts'
+import { ORG } from '../../lib/schema'
 import './Blog.css'
 
 const SCHEMA = {
   '@context': 'https://schema.org',
   '@type': 'Blog',
-  name: 'Trackdown Fleet Management Blog',
-  description: 'Expert insights on GPS vehicle tracking, cold chain monitoring, fuel management, and fleet telematics for Indian businesses.',
+  name: 'Trackdown blog',
+  description: 'Plain guides on GPS vehicle tracking, garbage vehicles, school buses, diesel and cold chain for Indian fleets.',
   url: 'https://trackdown.in/blog',
-  publisher: {
-    '@type': 'Organization',
-    name: 'Trackdown',
-    logo: 'https://trackdown.in/favicon.svg',
-  },
+  publisher: ORG,
   blogPost: blogPosts.map(p => ({
     '@type': 'BlogPosting',
     headline: p.title,
@@ -33,47 +32,21 @@ export default function BlogList() {
         path="/blog"
         schemas={[SCHEMA]}
       />
-      <main className="blog-page">
-        <section className="blog-hero">
-          <div className="container">
-            <div className="section-label">Blog</div>
-            <h1>Fleet Management Insights</h1>
-            <p>Practical guides on GPS tracking, cold chain, fuel monitoring, and fleet operations for Indian businesses.</p>
+      <main>
+        <PageHero title="Guides for fleet owners" sub="Rules, costs and what to check before you buy. In plain words." />
+        <section className="section">
+          <div className="container posts">
+            {blogPosts.map((post, i) => (
+              <article key={post.slug} className="post">
+                <Photo name={post.photo} alt="" eager={i < 2} sizes="(max-width: 640px) 100vw, 600px" />
+                <h2><Link to={`/blog/${post.slug}`}>{post.title}</Link></h2>
+                <p>{post.excerpt}</p>
+                <small>{post.category}, {post.readTime} read</small>
+              </article>
+            ))}
           </div>
         </section>
-
-        <section className="blog-grid-section">
-          <div className="container">
-            <div className="blog-grid">
-              {blogPosts.map(post => (
-                <article key={post.slug} className="blog-card">
-                  <div className="blog-card__thumb">
-                    <Photo name={post.photo} alt="" sizes="(max-width: 640px) 100vw, 380px" />
-                  </div>
-                  <div className="blog-card__body">
-                    <div className="blog-card__meta">
-                      <span className="blog-card__cat">{post.category}</span>
-                      <span className="blog-card__read">{post.readTime} read</span>
-                    </div>
-                    <h2>{post.title}</h2>
-                    <p>{post.excerpt}</p>
-                    <Link to={`/blog/${post.slug}`} className="blog-card__link">
-                      Read article →
-                    </Link>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="article-cta-band">
-          <div className="container">
-            <h2>Ready to Transform Your Fleet?</h2>
-            <p>Book a free demo and see Trackdown in action — no commitment needed.</p>
-            <Link to="/contact" className="btn btn-primary btn-lg">Book Free Demo</Link>
-          </div>
-        </section>
+        <DemoForm />
       </main>
     </>
   )

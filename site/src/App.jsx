@@ -9,11 +9,8 @@ import Industries from './pages/Industries'
 import About from './pages/About'
 import Contact from './pages/Contact'
 import NotFound from './pages/NotFound'
-import BasicTracking from './pages/solutions/BasicTracking'
-import TemperatureTracking from './pages/solutions/TemperatureTracking'
-import ACTracking from './pages/solutions/ACTracking'
-import OBDTracker from './pages/solutions/OBDTracker'
-import FuelMonitoring from './pages/solutions/FuelMonitoring'
+import SolutionPage from './pages/SolutionPage'
+import { solutions } from './data/site'
 import SmartWaste from './pages/featured/SmartWaste'
 import SmartBus from './pages/featured/SmartBus'
 import ThankYou from './pages/ThankYou'
@@ -31,11 +28,7 @@ export default function App() {
         <Route path="/solutions" element={<Solutions />} />
         <Route path="/solutions/smart-waste-management" element={<SmartWaste />} />
         <Route path="/solutions/smart-school-bus" element={<SmartBus />} />
-        <Route path="/solutions/basic-gps-tracking" element={<BasicTracking />} />
-        <Route path="/solutions/temperature-monitoring" element={<TemperatureTracking />} />
-        <Route path="/solutions/ac-reefer-tracking" element={<ACTracking />} />
-        <Route path="/solutions/obd-tracker" element={<OBDTracker />} />
-        <Route path="/solutions/fuel-monitoring" element={<FuelMonitoring />} />
+        {solutions.map(s => <Route key={s.key} path={s.path} element={<SolutionPage key={s.key} id={s.key} />} />)}
         <Route path="/industries" element={<Industries />} />
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />

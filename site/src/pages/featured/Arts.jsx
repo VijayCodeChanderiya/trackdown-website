@@ -3,12 +3,12 @@ import Icon from '../../components/Icon'
 // Small illustrative screens with sample data. Decorative: the text beside each one says the same thing.
 const Proof = () => (
   <div className="art art--phone">
-    <header>Point 14 · Ward 12 <b className="art__ok">Collected</b></header>
+    <header>Point 14, ward 12 <span className="chip"><Icon name="check" size={16} /> Collected</span></header>
     <img src="/media/waste-640.webp" width="640" height="360" alt="" loading="lazy" />
     <dl>
       <div><dt>Time</dt><dd>06:42 am</dd></div>
-      <div><dt>Proof</dt><dd>Photo + QR</dd></div>
-      <div><dt>Vehicle</dt><dd>WM-07</dd></div>
+      <div><dt>Proof</dt><dd>Photo and QR</dd></div>
+      <div><dt>Vehicle</dt><dd>MP09 AB 1234</dd></div>
     </dl>
   </div>
 )
@@ -33,20 +33,20 @@ const Jobs = () => (
 
 const Wards = () => (
   <div className="art art--tree">
-    <span className="art__node art__node--top">City office</span>
-    <div><span className="art__node">Zone 1</span><span className="art__node">Zone 2</span></div>
-    <div>{['Ward 11', 'Ward 12', 'Ward 13', 'Ward 14'].map(w => <span key={w} className={`art__node art__node--leaf${w === 'Ward 13' ? ' is-bad' : ''}`}>{w}</span>)}</div>
+    <span className="node node--top">City office</span>
+    <div><span className="node">Zone 1</span><span className="node">Zone 2</span></div>
+    <div>{['Ward 11', 'Ward 12', 'Ward 13', 'Ward 14'].map(w => <span key={w} className={`node${w === 'Ward 13' ? ' is-bad' : ''}`}>{w}</span>)}</div>
   </div>
 )
 
 const Parent = () => (
   <div className="art art--phone">
-    <header>Bus 14 <b className="art__ok">On time</b></header>
-    <p className="art__eta"><b>6 min</b> to your stop</p>
+    <header>Bus 14 <span className="chip">On time</span></header>
+    <p className="art__eta"><b className="num">6 min</b> to your stop</p>
     <ul className="art__msgs">
-      <li><Icon name="bell" size={16} /> Tell me when the bus is <b>500 m</b> away</li>
-      <li><Icon name="check" size={16} /> Boarded yesterday at <b>7:21 am</b></li>
-      <li><Icon name="pin" size={16} /> Drop stop change: <b>waiting for school</b></li>
+      <li><Icon name="bell" size={22} /> <span>Tell me when the bus is <b>500 m</b> away</span></li>
+      <li><Icon name="check" size={22} /> <span>Boarded yesterday at <b>7:21 am</b></span></li>
+      <li><Icon name="pin" size={22} /> <span>Drop stop change: <b>waiting for school</b></span></li>
     </ul>
   </div>
 )
@@ -54,11 +54,11 @@ const Parent = () => (
 const KIDS = [['Student A', 'IV-B', 'Boarded'], ['Student B', 'II-A', 'Boarded'], ['Student C', 'VI-C', 'Absent'], ['Student D', 'IV-B', 'Wrong bus']]
 const Attendance = () => (
   <div className="art">
-    <header>Stop 3 · Morning trip</header>
+    <header>Stop 3, morning trip</header>
     <table>
       <tbody>
         {KIDS.map(([n, c, s]) => (
-          <tr key={n}><td>{n}</td><td>{c}</td><td><b className={s === 'Boarded' ? 'art__ok' : s === 'Absent' ? 'art__mute' : 'art__bad'}>{s}</b></td></tr>
+          <tr key={n}><td>{n}</td><td>{c}</td><td><span className={`chip${s === 'Absent' ? ' chip--mute' : s === 'Wrong bus' ? ' chip--bad' : ''}`}>{s === 'Boarded' && <Icon name="check" size={16} />}{s}</span></td></tr>
         ))}
       </tbody>
     </table>
@@ -81,5 +81,5 @@ const ARTS = { proof: Proof, jobs: Jobs, wards: Wards, parent: Parent, attendanc
 
 export default function Art({ name }) {
   const Item = ARTS[name]
-  return <figure className="feat-art" aria-hidden="true"><Item /><figcaption>Sample screen</figcaption></figure>
+  return <figure className="sample" aria-hidden="true"><Item /><figcaption>Sample screen</figcaption></figure>
 }

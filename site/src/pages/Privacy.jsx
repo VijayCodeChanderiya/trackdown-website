@@ -10,7 +10,7 @@ const parts = [
   ['Cookies and analytics', 'The source of your visit is kept in your browser until you close the tab. If we switch on analytics, it will use cookies to count visits, and we will update this page.'],
   ['WhatsApp, phone and other sites', 'If you contact us on WhatsApp or follow a link to another site, their own privacy terms apply.'],
   ['Vehicle tracking customers', 'Location, driver, student and resident data in the tracking system belongs to the customer who set it up. How it is used and how long it is kept is covered in the agreement with that customer.'],
-  ['Your choices', `Ask us to show, correct or delete your enquiry at any time. Write to ${contact.email} or call ${contact.phone}.`],
+  ['Your choices', `Ask us to show, correct or delete your enquiry at any time. Write to ${contact.email} or call ${contact.support.phone}.`],
 ]
 
 export default function Privacy() {
@@ -18,7 +18,7 @@ export default function Privacy() {
     <>
       <SEO title="Privacy Policy | Trackdown" description="What Trackdown collects through this website, why we need it, where it is stored and how to have it corrected or deleted." path="/privacy" />
       <main>
-        <PageHero label="Privacy" title="Privacy Policy" sub="Last updated: 25 December 2026" />
+        <PageHero title="Privacy policy" sub="Last updated: 25 December 2026" />
         <section className="section"><div className="container prose">
           {parts.map(([h, p]) => <div key={h}><h2>{h}</h2><p>{p}</p></div>)}
         </div></section>

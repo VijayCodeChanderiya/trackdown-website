@@ -4,7 +4,7 @@ import PageHero from '../components/PageHero'
 import SolutionFinder from '../components/SolutionFinder'
 import SolutionLab from '../components/SolutionLab'
 import DemoForm from '../components/DemoForm'
-import { Spotlight, Capabilities, Modules, Tracked, Hardware } from '../components/home/Sections'
+import { Spotlight, Capabilities, Modules, Tracked } from '../components/home/Sections'
 
 export default function Solutions() {
   return (
@@ -16,16 +16,15 @@ export default function Solutions() {
         schemas={[breadcrumb(['Solutions', '/solutions'])]}
       />
       <main>
-        <PageHero photo="fuel" label="Solutions" title="Fleet Tracking Solutions"
-          sub="Smart waste, school bus, fuel, temperature and live tracking on one platform. Start with what you need today." />
+        <PageHero photo="fuel" alt="A technician fitting a fuel sensor into a truck’s diesel tank" title="Devices and software for your fleet"
+          sub="Live tracking, diesel, temperature, garbage vehicles and school buses, on one screen. Take only what you need today." />
         <Spotlight />
         <Capabilities />
         <SolutionLab />
         <SolutionFinder />
         <Modules />
         <Tracked />
-        <Hardware />
-        <div id="demo"><DemoForm /></div>
+        <DemoForm />
       </main>
     </>
   )

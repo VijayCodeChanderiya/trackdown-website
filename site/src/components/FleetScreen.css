@@ -1,0 +1,40 @@
+.fleet { display: grid; grid-template-columns: 290px 1fr; border-radius: var(--r-lg); overflow: hidden; background: var(--night); box-shadow: var(--shadow); }
+.fleet__list { color: #fff; padding: 14px 0; }
+.fleet__list button { display: flex; align-items: center; gap: 14px; width: 100%; padding: 15px 22px; text-align: left; }
+.fleet__list button:hover { background: var(--night-2); }
+.fleet__list button[aria-pressed='true'] { background: #2A3E4E; }
+.fleet__list :focus-visible { outline-color: #fff; outline-offset: -4px; }
+.fleet__list span { font-size: 15.5px; line-height: 1.35; color: #B9C5CE; font-variant-numeric: tabular-nums; }
+.fleet__list b { display: block; font-size: 17.5px; color: #fff; }
+
+.fleet__map { position: relative; height: 560px; background: var(--map); }
+.fleet__map > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fleet__halo, .fleet__trail { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.fleet__halo { stroke: #fff; stroke-width: 13; }
+.fleet__trail { stroke: var(--night); stroke-width: 7; }
+
+.fleet__card { position: absolute; top: 26px; left: 26px; width: 268px; padding: 22px; border-radius: 14px; background: #fff; box-shadow: var(--shadow); color: var(--night); }
+.fleet__big { font-size: 20px; margin: 2px 0 4px; white-space: nowrap; }
+.fleet__big .num { font-size: 40px; }
+.fleet__card dl { display: grid; grid-template-columns: 74px 1fr; gap: 4px; margin: 14px 0; padding-top: 14px; border-top: 1px solid var(--haze); }
+.fleet__card dt { color: var(--diesel); }
+.fleet__line { font-weight: 600; min-height: 3em; }
+.fleet + figcaption { margin-top: 14px; font-size: 15.5px; color: var(--diesel); }
+
+.legend { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px; margin-top: 56px; }
+.legend li { display: flex; gap: 16px; align-items: flex-start; }
+.legend h3 { font-size: 20px; }
+.legend p { color: var(--diesel); font-size: 16px; }
+.legend .legend__hi { color: var(--night); font-weight: 600; margin-bottom: 4px; }
+
+@media (max-width: 1024px) { .legend { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 860px) {
+  .fleet { grid-template-columns: 1fr; }
+  .fleet__map { order: -1; height: 500px; }
+  .fleet__card { top: auto; bottom: 16px; left: 16px; right: 16px; width: auto; padding: 18px; }
+  .fleet__card dl { grid-template-columns: repeat(3, 1fr); gap: 0 12px; margin: 10px 0; padding-top: 10px; }
+  .fleet__card dt { grid-row: 1; }
+  .fleet__map > svg { height: 62%; }
+  .fleet__line { min-height: 0; }
+}
+@media (max-width: 560px) { .legend { grid-template-columns: 1fr; gap: 24px; margin-top: 40px; } }

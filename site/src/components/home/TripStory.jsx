@@ -3,35 +3,35 @@ import Icon from '../Icon'
 import Photo from '../Photo'
 import './TripStory.css'
 
-// One illustrative milk run, told by the alerts the owner would get.
+// One illustrative milk run, told by the messages the owner would get.
 const STEPS = [
   {
-    time: '17:20', place: 'Indore', photo: 'coldchain', temp: 4.1, speed: 0,
+    time: '5:20 pm', place: 'Indore', photo: 'coldchain', temp: 4.1,
     alt: 'Two workers loading insulated boxes and milk crates into a refrigerated truck',
-    title: 'Loaded and out of the yard',
-    text: 'The truck crosses the yard geofence. Trackdown starts the trip and logs cargo temperature from the first kilometre.',
-    alert: ['pin', 'TD-301 left Indore yard', 'Cargo 4.1°C · trip started'], kind: 'info',
+    title: 'Loaded and gone',
+    text: 'The truck leaves the yard. The trip starts by itself, and the milk is at 4.1°C from the first kilometre.',
+    alert: ['fence', 'MP09 AB 1234 left the yard', 'At 5:20 pm. Cargo 4.1°C.'],
   },
   {
-    time: '18:40', place: 'Dhamnod', photo: 'highway', temp: 4.3, speed: 84,
+    time: '6:40 pm', place: 'Dhamnod', photo: 'highway', temp: 4.3,
     alt: 'A blue cargo truck on an Indian national highway at sunset',
-    title: 'Too fast on the ghat road',
-    text: 'Speed crosses the 70 km/h limit you set. You get the alert with the location, and it counts towards the driver report.',
-    alert: ['bell', 'Overspeed: 84 km/h', 'Limit 70 · near Dhamnod'], kind: 'warn',
+    title: 'Too fast on the ghat',
+    text: 'You set the limit at 70. The driver is doing 84. You see it now, and it is in the driver’s report later.',
+    alert: ['live', '84 km/h near Dhamnod', 'Your limit is 70.'],
   },
   {
-    time: '22:55', place: 'Dhule', photo: 'reefer', temp: 7.6, speed: 0,
+    time: '10:55 pm', place: 'Dhule', photo: 'reefer', temp: 7.6,
     alt: 'A driver looking up at the cooling unit of a refrigerated truck at a roadside dhaba at night',
-    title: 'The reefer stops at a dhaba',
-    text: 'The cooling unit goes off during a halt and the cargo starts to warm. One call to the driver, and it is running again before the milk spoils.',
-    alert: ['snow', 'Reefer unit switched off', 'Cargo 7.6°C and rising'], kind: 'danger',
+    title: 'Cooling band, gaadi dhabe par',
+    text: 'The cooling unit goes off at a dinner halt and the milk starts to warm. One call to the driver, and it is running again.',
+    alert: ['snow', 'Cooling is off at a dhaba', 'Cargo 7.6°C and rising. Call the driver?'],
   },
   {
-    time: '06:10', place: 'Mumbai', photo: 'owner', temp: 4.0, speed: 0,
+    time: '6:10 am', place: 'Mumbai', photo: 'owner', temp: 4.0,
     alt: 'A fleet owner checking a phone in a transport yard with trucks parked behind',
-    title: 'Delivered, with the proof',
-    text: 'The trip report is on your phone before the customer asks: route, halts, speed and a full temperature record.',
-    alert: ['check', 'TD-301 reached Mumbai', 'Trip report ready to download'], kind: 'ok',
+    title: 'Delivered, with the record',
+    text: 'Route, halts, speed and temperature are on your phone before the customer asks.',
+    alert: ['doc', 'MP09 AB 1234 reached Mumbai', 'The trip report is ready.'],
   },
 ]
 
@@ -92,9 +92,8 @@ export default function TripStory() {
     <section className="trip on-dark" aria-labelledby="trip-title">
       <div className="container">
         <header className="trip__head">
-          <span className="label">Follow One Trip</span>
-          <h2 id="trip-title" className="section-title">Indore to Mumbai, Overnight, While You Sleep</h2>
-          <p className="section-sub">Scroll to ride along with a refrigerated milk truck and see what reaches your phone.</p>
+          <h2 id="trip-title" className="title">Indore to Mumbai, while you sleep</h2>
+          <p className="section-sub">Scroll to ride with a milk truck, and read what reaches your phone.</p>
         </header>
 
         <div className="trip__body">
@@ -104,10 +103,10 @@ export default function TripStory() {
                 <Photo key={s.photo} name={s.photo} alt={n === active ? s.alt : ''} sizes="(max-width: 900px) 100vw, 680px"
                   className={`trip__photo${n === active ? ' is-active' : ''}`} />
               ))}
-              <div className="trip__clock"><b>{step.time}</b><span>{step.place}</span></div>
+              <div className="trip__clock"><b className="num">{step.time}</b><span>{step.place}</span></div>
 
-              <div className={`trip__alert trip__alert--${step.kind}`} key={active}>
-                <span><Icon name={step.alert[0]} size={18} /></span>
+              <div className="trip__alert" key={active}>
+                <span><Icon name={step.alert[0]} size={26} /></span>
                 <div><b>{step.alert[1]}</b><small>{step.alert[2]}</small></div>
               </div>
 
@@ -118,11 +117,11 @@ export default function TripStory() {
                     style={{ strokeDashoffset: 1 - along }} />
                   <g ref={truck}>
                     <circle r="9" className="trip__halo" />
-                    <circle r="5" fill="#fff" stroke="#E5232F" strokeWidth="3" />
+                    <circle r="7" fill="var(--signal)" />
                   </g>
                 </svg>
                 <div className="trip__temp">
-                  <span>Cargo <b className={temp > 6 ? 'is-hot' : ''}>{temp.toFixed(1)}°C</b></span>
+                  <span>Cargo <b className="num">{temp.toFixed(1)}°C</b></span>
                   <svg viewBox="0 0 400 50" preserveAspectRatio="none" aria-hidden="true"
                     style={{ clipPath: `inset(-4px ${(1 - (20 + along * 360) / 400) * 100}% -4px 0)` }}>
                     <path d={TEMP} vectorEffect="non-scaling-stroke" />
@@ -137,7 +136,7 @@ export default function TripStory() {
             {STEPS.map((s, n) => (
               <li key={s.time} className={n === active ? 'is-active' : ''}>
                 <div>
-                  <span className="trip__time">{s.time} · {s.place}</span>
+                  <span className="trip__time">{s.time}, {s.place}</span>
                   <h3>{s.title}</h3>
                   <p>{s.text}</p>
                 </div>
